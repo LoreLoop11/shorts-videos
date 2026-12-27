@@ -1,0 +1,54 @@
+// LoreLoop auto poster. Paste into script.new, add the "YouTube Data API v3" service, then run "setup" once.
+// Every 15 minutes it checks the approved list and posts any video that is due.
+const QUEUE = 'https://raw.githubusercontent.com/LoreLoop11/shorts-videos/main/queue.json';
+const FILES = 'https://raw.githubusercontent.com/LoreLoop11/shorts-videos/';
+
+function setup() {
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'postDue') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('postDue').timeBased().everyMinutes(15).create();
+  postDue();
+}
+
+function stop() {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+}
+
+function postDue() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  try {
+    const store = PropertiesService.getScriptProperties();
+    const list = JSON.parse(UrlFetchApp.fetch(QUEUE + '?t=' + Date.now()).getContentText());
+    const next = list.find(v => !store.getProperty(v.id) && new Date(v.publish_after) <= new Date());
+    if (!next) { console.log('Nothing to post right now.'); return; }
+    if (![next.video, next.thumbnail].every(u => !u || u.startsWith(FILES))) throw new Error('Unexpected file address');
+
+    const mine = YouTube.Channels.list('snippet,contentDetails', { mine: true }).items[0];
+    console.log('Channel: ' + mine.snippet.title);
+    const recent = YouTube.PlaylistItems.list('snippet', { playlistId: mine.contentDetails.relatedPlaylists.uploads, maxResults: 50 }).items || [];
+    if (recent.some(i => i.snippet.title === next.title)) {
+      store.setProperty(next.id, 'already on channel');
+      console.log('Already on the channel, skipped: ' + next.title);
+      return;
+    }
+
+    const file = UrlFetchApp.fetch(next.video).getBlob().setContentType('video/mp4');
+    store.setProperty(next.id, 'started ' + new Date().toISOString()); // never post the same video twice
+    let video;
+    try {
+      video = YouTube.Videos.insert({
+        snippet: { title: next.title, description: next.description, tags: next.tags, categoryId: next.category },
+        status: { privacyStatus: 'public', selfDeclaredMadeForKids: false }
+      }, 'snippet,status', file);
+    } catch (e) {
+      if (/quota|uploadLimit|exceeded the number/i.test(e.message)) store.deleteProperty(next.id); // limit hit: try again later
+      throw e;
+    }
+    store.setProperty(next.id, video.id);
+    console.log('Posted: https://www.youtube.com/shorts/' + video.id);
+    if (next.thumbnail) {
+      try { YouTube.Thumbnails.set(video.id, UrlFetchApp.fetch(next.thumbnail).getBlob()); }
+      catch (e) { console.log('Posted, but the thumbnail failed: ' + e.message); }
+    }
+  } finally { lock.releaseLock(); }
+}
