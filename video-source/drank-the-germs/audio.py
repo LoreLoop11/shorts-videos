@@ -1,6 +1,6 @@
 import numpy as np, json, wave, re
 SR=48000; END=json.load(open('../vo2/t.json'))['dur']; N=int(SR*END); rs=np.random.RandomState(3)
-w=wave.open('../vo2/vo.wav'); v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.; r0=w.getframerate()
+w=wave.open('../vo3/vo.wav'); v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.; r0=w.getframerate()
 vo=np.interp(np.arange(N)/SR*r0,np.arange(len(v)),v,right=0)
 fx=np.zeros((N+SR*4,2)); mu=np.zeros((N+SR*4,2))
 t_=lambda d:np.arange(int(d*SR))/SR
@@ -105,4 +105,4 @@ fx=fx*10**(-17/20)*.8*duck[:,None]
 mix=vo[:,None]+mu*(1-.2*np.clip(env/.08,0,1))[:,None]+fx; mix=np.tanh(mix*1.15)/1.15
 f=int(.01*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]
 def out(n,x): o=wave.open(n,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());o.close()
-out('mix.wav',mix);out('bed.wav',mu+fx); print(len(cuts),'cuts')
+out('mix3.wav',mix);out('bed3.wav',mu+fx); print(len(cuts),'cuts')
