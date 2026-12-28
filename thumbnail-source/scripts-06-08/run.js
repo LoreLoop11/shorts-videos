@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const fs=require('fs');const D=__dirname+'/';
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});fs.writeFileSync(D+'e.html','<meta charset=utf-8><style>@font-face{font-family:LF;font-weight:900;src:url(../th/lf.woff2)}body{margin:0;font:900 20px LF}</style>.<script src="eng.js"></script>');
+const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'e.html');const im={};for(const d of['p','c'])for(const f of fs.readdirSync(D+d))if(f.endsWith('.png'))im[f.slice(0,-4)]=d+'/'+f;
+await p.evaluate(async im=>{await document.fonts.load('900 50px LF');await Promise.all(Object.entries(im).map(async([k,u])=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);IMG[k]=c}))},im);
+for(const v of['mine','stop','rock'])for(const c of[1,0])fs.writeFileSync(D+'th_'+v+(c?'':'_nt')+'.jpg',Buffer.from(await p.evaluate(([v,c])=>{thumb(v,c);return cv.toDataURL('image/jpeg',.95).slice(23)},[v,c]),'base64'));
+console.log('missing:',await p.evaluate(()=>[...(window.MISS||[])].join(' ')));await b.close()})()
