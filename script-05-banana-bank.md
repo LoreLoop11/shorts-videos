@@ -1,7 +1,7 @@
 # The Money Robbed Him Back
 
 **Length:** 43.5 seconds. **Pace:** about 237 words a minute.
-**Status:** not scheduled. Thumbnail A or B still to be chosen.
+**Status:** thumbnail A chosen. Not scheduled yet.
 
 ## Script
 He robbed a bank with a banana, and ten seconds later, the money robbed him.
