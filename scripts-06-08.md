@@ -1,4 +1,12 @@
-# Three draft scripts (pick one, then thumbnail first)
+# Scripts 6 to 8
+
+**Status:** videos finished, not posted. About 42 to 43 seconds each, 51 shots each.
+**Files:** `bird-fell.mp4`, `bus-never-coming.mp4`, `rock-said-no.mp4`. The description for each is its title repeated.
+
+## Tags
+- 1: canary in a coal mine, canary cage, coal mine, miners, how things work, bird, oxygen, funny animation, animated story, animated shorts, cartoon stories, storytime animation, interesting facts, gary
+- 2: fake bus stop, bus stop, care home, memory loss, dementia care, germany, plot twist, how things work, animated story, animated shorts, cartoon stories, storytime animation, interesting facts, gary
+- 3: tsunami stone, tsunami, japan, giant wave, warning stone, ocean, true story, how things work, animated story, animated shorts, cartoon stories, storytime animation, interesting facts, gary
 
 ## 1. The Bird Fell. Everybody Ran
 **The question that holds people:** does the bird live?
