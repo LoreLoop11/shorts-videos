@@ -1,7 +1,7 @@
-# The Money Robbed Him Back
+# The Bank Robber Who Became a Tomato
 
 **Length:** 43.5 seconds. **Pace:** about 237 words a minute.
-**Status:** thumbnail A chosen. Not scheduled yet.
+**Status:** thumbnail A, queued to post December 28, 2026.
 
 ## Script
 He robbed a bank with a banana, and ten seconds later, the money robbed him.
@@ -37,14 +37,13 @@ He can't spend it. He can't scrub it off. And the cops? They just followed the t
 All because he robbed a bank with a banana.
 
 ## Description
-He robbed a bank with a banana, and ten seconds later, the money robbed him.
-
-The robber is made up. The trick is real: some banks hide a dye pack inside a fake stack of cash. A radio signal at the door starts a short timer, and then it bursts with red dye.
-
-#shorts #bank #howitworks #animation
+The Bank Robber Who Became a Tomato
 
 ## Tags
-bank robbery, dye pack, bank security, how it works, banana, animated story, funny animation, shorts
+bank robber, bank robbery, dye pack, exploding money, bank security, bank teller, how dye packs work, how things work, banana, funny animation, animated story, animated shorts, cartoon stories, storytime animation, interesting facts, gary
+
+## Note
+The robber is made up. Hidden dye packs are real.
 
 ## Sources
 - https://science.howstuffworks.com/question671.htm
