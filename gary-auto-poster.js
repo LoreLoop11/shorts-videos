@@ -31,6 +31,7 @@ function postDue() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
   try {
+    try { finishThumbnails(); } catch (e) { console.log('Thumbnail check failed: ' + e.message); }
     const store = PropertiesService.getScriptProperties();
     const page = UrlFetchApp.fetch(QUEUE + '?t=' + Date.now(), { muteHttpExceptions: true });
     if (page.getResponseCode() === 404) { console.log('No Gary list yet, nothing to post.'); return; }
@@ -64,21 +65,28 @@ function postDue() {
     }
     store.setProperty(next.id, video.id);
     console.log('Posted: https://www.youtube.com/shorts/' + video.id);
-    if (next.thumbnail) {
-      try { YouTube.Thumbnails.set(video.id, UrlFetchApp.fetch(next.thumbnail).getBlob()); }
-      catch (e) { console.log('Posted, but the thumbnail failed: ' + e.message); }
-    }
+    // The thumbnail is added by finishThumbnails() on a later run: a Short can lose it if it is set before processing ends.
   } finally { lock.releaseLock(); }
 }
 
-// Run this by hand to set the thumbnail again on every Gary video this script has posted.
-function fixThumbnails() {
+// Sets each thumbnail once, only after YouTube has finished processing the video.
+// Runs by itself every 15 minutes with postDue. Covers the older Gary videos too.
+function finishThumbnails(again) {
   garyChannel();
   const store = PropertiesService.getScriptProperties();
   JSON.parse(UrlFetchApp.fetch(QUEUE + '?t=' + Date.now()).getContentText()).forEach(v => {
-    const id = store.getProperty(v.id);
+    const id = store.getProperty(v.id), key = 'thumb:' + v.id;
     if (!id || !/^[\w-]{11}$/.test(id) || !v.thumbnail || !v.thumbnail.startsWith(FILES)) return;
-    try { YouTube.Thumbnails.set(id, UrlFetchApp.fetch(v.thumbnail).getBlob()); console.log('Thumbnail set: ' + v.title); }
-    catch (e) { console.log('Thumbnail failed: ' + v.title + ' | ' + e.message); }
+    if ((store.getProperty(key) || v.id === 'cut-the-rope') && !again) return; // that one was added by hand
+    const video = (YouTube.Videos.list('status', { id: id }).items || [])[0];
+    if (!video || video.status.uploadStatus !== 'processed') { console.log('Still processing: ' + v.title); return; }
+    try {
+      YouTube.Thumbnails.set(id, UrlFetchApp.fetch(v.thumbnail).getBlob());
+      store.setProperty(key, new Date().toISOString());
+      console.log('Thumbnail set: ' + v.title);
+    } catch (e) { console.log('Thumbnail failed: ' + v.title + ' | ' + e.message); }
   });
 }
+
+// Run this by hand to set every Gary thumbnail again.
+function fixThumbnails() { finishThumbnails(true); }
