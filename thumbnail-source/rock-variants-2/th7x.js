@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');const D=__dirname+'/';
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});
+fs.writeFileSync(D+'e_rth2.html','<meta charset=utf-8><style>@font-face{font-family:LF;font-weight:900;src:url(../th/lf.woff2)}@font-face{font-family:FR;font-weight:700;src:url(../fnt/fr.woff2)}body{margin:0;font:900 20px LF}</style>.<script>window.TM={dur:60,words:[],lines:[]};</script><script>'+['common.js','rockth2.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+'</script>');
+const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'e_rth2.html');const im={};for(const d of['p','c'])for(const f of fs.readdirSync(D+d))if(f.endsWith('.png'))im[f.slice(0,-4)]=d+'/'+f;if(process.argv[2]=='lo'){im.farm='../farm_lo.png'}
+await p.evaluate(async im=>{await document.fonts.load('900 50px LF');await document.fonts.load('700 50px FR');await Promise.all(Object.entries(im).map(async([k,u])=>{const i=new Image();i.src=u;try{await i.decode()}catch(e){console.log(k);return}const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);IMG[k]=c}))},im);
+const n=await p.evaluate(()=>TH.length);for(let v=0;v<n;v++)for(const c of[1,0])fs.writeFileSync(D+'thx_'+v+(c?'':'_nt')+'.jpg',Buffer.from(await p.evaluate(([v,c])=>{thumb7(v,c);return cv.toDataURL('image/jpeg',.95).slice(23)},[v,c]),'base64'));
+console.log('missing:',await p.evaluate(()=>[...(window.MISS||[])].join(' ')));await b.close()})()
