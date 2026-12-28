@@ -1,6 +1,6 @@
 # He Trained 1,000 Ducks. Nobody Asked Why
 
-**Status:** script and thumbnail ready for approval. About 55 seconds.
+**Status:** video finished (`duck-army.mp4`, 65 seconds). Not posted.
 **The question that holds people:** why does he need an army of ducks?
 
 ## Script
@@ -26,3 +26,7 @@ This broke farmer
 - A Chinese researcher says one duck can eat more than 200 locusts a day, and China sent ducks to fight locusts in Xinjiang in 2000: https://www.smithsonianmag.com/smart-news/duck-army-coming-pakistans-locusts-not-so-fast-180974294/ and https://time.com/5791466/ducks-locust-plague/
 - Experts doubt ducks could stop a huge desert swarm, so the story keeps it to one town.
 - The farmer, the mayor and the jokes are made up.
+
+## Posting
+- **Title and description:** He Trained 1,000 Ducks. Nobody Asked Why
+- **Tags:** ducks, duck army, farmer, locusts, farm story, animated story, story time, funny animation, true facts, animal facts, shorts
