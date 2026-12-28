@@ -1,4 +1,4 @@
-# The Bank Robber Who Became a Tomato
+# He Stole the Money. The Money Got Even
 
 **Length:** 43.5 seconds. **Pace:** about 237 words a minute.
 **Status:** thumbnail A, queued to post December 28, 2026.
@@ -37,7 +37,7 @@ He can't spend it. He can't scrub it off. And the cops? They just followed the t
 All because he robbed a bank with a banana.
 
 ## Description
-The Bank Robber Who Became a Tomato
+He Stole the Money. The Money Got Even
 
 ## Tags
 bank robber, bank robbery, dye pack, exploding money, bank security, bank teller, how dye packs work, how things work, banana, funny animation, animated story, animated shorts, cartoon stories, storytime animation, interesting facts, gary
