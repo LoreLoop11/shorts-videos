@@ -70,3 +70,15 @@ function postDue() {
     }
   } finally { lock.releaseLock(); }
 }
+
+// Run this by hand to set the thumbnail again on every Gary video this script has posted.
+function fixThumbnails() {
+  garyChannel();
+  const store = PropertiesService.getScriptProperties();
+  JSON.parse(UrlFetchApp.fetch(QUEUE + '?t=' + Date.now()).getContentText()).forEach(v => {
+    const id = store.getProperty(v.id);
+    if (!id || !/^[\w-]{11}$/.test(id) || !v.thumbnail || !v.thumbnail.startsWith(FILES)) return;
+    try { YouTube.Thumbnails.set(id, UrlFetchApp.fetch(v.thumbnail).getBlob()); console.log('Thumbnail set: ' + v.title); }
+    catch (e) { console.log('Thumbnail failed: ' + v.title + ' | ' + e.message); }
+  });
+}
