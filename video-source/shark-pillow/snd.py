@@ -116,6 +116,7 @@ elif NM in('shark','snow'):
         q=t_(d);ph=np.cumsum(70+18*q/d)/SR;return bp((ph%1)-.5,80,700)*np.sin(np.pi*q/d)**1.3*1.6
     squawk=lambda t,g=.5:P(voicey(.32,900,((1400,1),(2600,.8),(3600,.5)),vib=22),t,g)
     if NM=='shark':
+        import json as js_;OA_,NA_=js_.load(open('shark.map.json'));mw_=lambda t:float(np.interp(t,OA_,NA_)) if t<90 else t;kiss=tada=snore=squeak=lambda *a,**k:None;ding0_=ding;ding=lambda m=88,d=1.:None if m>=79 else ding0_(m,d);P1_=P;P=lambda x,t,*a:None if x is None else P1_(x,mw_(t),*a)
         P(spl(.8),0,1.1);P(growl(.9),0.,1.1);P(boom(1.),0,.8);[chomp(a,.8) for a in(.55,1.22,1.9)];P(waves(2.2),0,.45);P(thud(45,.8),1.18,.6)
         P(pop(480),3.35,.6);P(ding(84,.8),3.72,.35);squawk(2.45,.3)
         P(thud(60),4.32,.7);P(creak(.5,110),4.5,.5);P(laugh(.9),4.9,.4);P(squeak(.2,500),5.3,.3)
@@ -147,9 +148,11 @@ elif NM in('shark','snow'):
         P(tada(),60.5,.5);P(cheer(.8),60.35,.5);P(creak(.5,140),60.7,.4);P(ding(84,.9),60.95,.3)
         P(waves(1.6),61.2,.45);P(cricket(.9),61.5,.5);P(ding(55,1.2),62.23,.4);P(riser(.5),62.5,.6);P(spl(1.),62.97,1.3);P(growl(.9),62.97,1.3);P(boom(1.),63.0,1.);chomp(63.55,.9)
         M=[(4.3,'T'),(8.37,'L'),(12.1,'T'),(16.85,'D'),(21.0,'S'),(23.95,'H'),(28.5,'T'),(32.6,'S'),(35.2,'L'),(40.0,'S'),(45.1,'H'),(49.65,'T'),(54.0,'D'),(57.8,'L'),(60.2,'S'),(62.9,'H'),(99,'T')]
+        M=[(mw_(a),b) for a,b in M]
     else:
+        kiss=tada=snore=squeak=lambda *a,**k:None;ding0_=ding;ding=lambda m=88,d=1.:None if m>=79 else ding0_(m,d);P1_=P;P=lambda x,t,*a:None if x is None else P1_(x,t,*a);P(wind(1.2),7.62,1.1)
         P(thud(60),0,.7);P(clank(.5,420),.02,.6);P(creak(.6,110),.25,.5);P(wind(2.),0,.45);P(ding(55,1.2),1.0,.35);P(pop(420),1.9,.5);P(whoosh(.25),2.55,.5);P(ding(52,1.4),3.13,.5);P(tick(900),3.6,.5)
-        steps(4.45,5.2,.1,.7);P(thud(80),5.1,.4);P(leafs(.2),5.45,.7);P(twang(.5),5.5,.5);P(gasp(.25),7.2,.4);P(squeak(.2,900),7.7,.3);P(pop(520),8.2,.5);P(gulp(),8.4,.4)
+        steps(4.45,5.2,.1,.7);P(thud(80),5.1,.4);P(leafs(.2),5.45,.7);P(twang(.5),5.5,.5);P(gasp(.25),7.2,.4);P(squeak(.2,900),7.7,.3);0
         P(cricket(.9),8.9,.6);P(whoosh(.3),10.1,.6);P(pop(700),10.32,.4);P(wind(1.1),10.1,1.);P(cricket(.5),11.3,.5);P(ding(65,1.),12.02,.45)
         P(gasp(.3),12.6,.5);[P(squeak(.13,1000+150*(i%2)),12.65+i*.17,.25) for i in range(5)];P(rum(1.2,.1,1.1),13.56,1.6);P(rush(1.1,150,1500),13.7,.8);P(ding(62,.8),14.9,.35);P(whoosh(.25),15.75,.5);P(puffy(.3),16.1,.9);P(ding(88,.8),16.26,.4)
         steps(16.85,18.3,.09,.8);P(cheer(1.3),16.9,.5);P(growl(.7),17.0,.3);P(sizz(.6),18.45,.6);P(rush(.7,300,2500),18.42,.5);P(clank(.4,1300),19.3,.6);P(clank(.4,1500),19.5,.5);P(cricket(.7),20.5,.6);P(pop(300,.18),20.97,.7);P(ding(76,.6),21.05,.3)
@@ -157,7 +160,7 @@ elif NM in('shark','snow'):
         [P(tick(700+80*(i%2)),27.1+i*.12,.6) for i in range(9)];P(creak(1.,140),27.1,.5);[(P(clank(.16,900),28.2+i*.33,.8),P(tick(2200),28.2+i*.33,.6)) for i in range(4)];P(beep(1200,.12),29.95,.4);P(beep(1500,.16),30.62,.5);P(ding(58,1.6),31.3,.35)
         P(wind(2.6),31.95,.6);P(cricket(.7),32.3,.4);P(ding(45,2.),32.95,.5);P(rum(.9,.05,.5),33.9,1.);P(snap(.4),34.78,1.7);P(boom(1.),34.79,1.3);P(clank(.4,300),34.79,.5)
         P(ding(76,1.2),35.5,.35);P(wood(260,.14),36.6,.7);P(ding(84,.8),36.65,.35);shot(37.4,1.);shot(38.15,1.);P(ding(60,1.2),38.9,.35);P(tick(1200),39.1,.6);P(clank(.5,420),40.0,.7);P(ding(93,.7),40.2,.35)
-        [(P(puffy(.3),41.6+i*.26,.9),P(thud(80-8*i,.2),41.63+i*.26,.7)) for i in range(4)];P(pop(600),42.5,.4);[P(bub(.2,4),43.2+i*.2,.6) for i in range(6)];P(creak(.7,70),43.9,.7);P(ding(50,1.2),44.31,.4);P(whoosh(.6),44.8,.8);P(rush(.8,120,1500),44.8,.9);P(thud(42,.8),45.5,1.1)
+        [(P(puffy(.3),41.6+i*.26,.9),P(thud(80-8*i,.2),41.63+i*.26,.7)) for i in range(4)];[P(bub(.2,4),43.2+i*.2,.6) for i in range(6)];P(creak(.7,70),43.9,.7);P(ding(50,1.2),44.31,.4);P(whoosh(.6),44.8,.8);P(rush(.8,120,1500),44.8,.9);P(thud(42,.8),45.5,1.1)
         P(rum(1.95,.2,1.4),46.06,1.8);P(rush(1.8,100,1600),46.2,1.);P(gasp(.4),46.9,.6);shot(48.38,1.1);P(slurp(.3),49.3,.3);P(pop(520),49.5,.5);P(ding(91,.9),49.75,.5);P(ding(96,.9),49.85,.4)
         P(cricket(.5),50.55,.4);P(puffy(.2),50.95,.7);P(creak(.6,230),51.9,.6);P(riser(.7),52.05,1.)
         shot(52.75,1.6);P(boom(1.4),52.76,1.6);P(rum(3.4,.5,1.5),53.05,2.);P(rush(3.2,90,1600),53.05,1.3);P(gasp(.4),53.85,.7);steps(53.82,54.7,.07,.9);P(squeak(.3,1200),53.95,.35);P(ding(88,.7),55.74,.4)

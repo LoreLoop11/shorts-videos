@@ -7,22 +7,22 @@
 **Tags:** pirates, pirate ship, walk the plank, shark, great white shark, shark attack, tonic immobility, orca, killer whale, funny animation, animated story, storytime, crazy facts, did you know, animal facts, ocean facts, shorts
 
 ## Script
-He's walking the plank, with a shark right under him, and he's asking the pirates for a pillow.
-His buddy's tied to the mast, and he goes, we're about to be lunch, and you want a nap?
-He doesn't even blink. He points down at the shark, and says, it's for him.
-The pirates laugh so hard, the captain loses his wooden leg, and he goes, give the man a pillow.
-But then, they start sawing the plank. And the whole crew leans over the side with popcorn.
-They're taking bets, too. Nobody picks the guy with the pillow.
-And the shark comes up, mouth wide open, with more teeth than the whole crew put together.
-But he just steps to the side, grabs a fin, and flips him over like a pancake.
-And the shark stops. Belly up. Not even a wiggle.
-And this part is true. Turn some sharks upside down, and they go limp, like somebody pulled the plug.
-Scientists do it, so they can work on them without getting bit. And killer whales do it to great whites.
-But it only works while he's upside down. Roll him back over, and he wakes up. Hungry.
-Now, the captain thinks that shark is dead. So the whole crew jumps in, to grab a tooth.
-So he takes his pillow back, says good morning, and rolls the shark over.
-You've never seen a wooden leg swim that fast.
-Now he's got the ship. And the captain's got the pillow, with a shark right under him.
+He's walking the plank with a shark right below him, and he asks the pirates for a pillow.
+His friend is tied to the mast, yelling, we're about to be eaten, and you want to take a nap?
+He doesn't even blink. He points down at the shark and says, it's for him.
+The pirates laugh so hard that the captain's wooden leg falls off, and he says, give the man his pillow.
+Then they start sawing through the plank, while the whole crew leans over the rail to watch.
+They're even taking bets, and nobody bets on the guy with the pillow.
+The shark comes straight up, jaws open, with more teeth than the whole crew combined.
+But he steps to the side, grabs it by the fin, and flips it onto its back.
+And the shark just stops. Belly up. Completely still.
+This part is real. If you turn some sharks upside down, they go limp, like someone pulled the plug.
+Scientists use it to handle them safely, and killer whales use it to hunt great whites.
+But it only works while the shark is upside down. Roll it back over, and it wakes up hungry.
+The captain thinks it's dead, so he and his whole crew jump in to take a tooth as a trophy.
+So the prisoner takes back his pillow, says good morning, and rolls the shark over.
+You have never seen a wooden leg swim that fast.
+Now the prisoner has the ship, and the captain has the pillow, with a shark right below him.
 (loops to the first line)
 
 ## Real or made up
