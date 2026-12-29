@@ -79,5 +79,5 @@ const S=[
 [60.37,1,t=>{cam(0,0,mix(90,150,t));plate('after');man('wf','worry',200,1720,.66,{...hug2,h:.1*sin(t*7)});nh('side',820,1720,.66,{...hug2,h:.1*sin(t*7)})}],
 [61.1,1,t=>{const w=.08*sin(t*13)*P(t,.7,.9);cam(0,40,mix(230,430,E(t/1.8)));plate('after');at();const D=[];for(let i=0;i<13;i++)D.push([-160+i*116,1500+60*rnd(i),170+60*rnd(i+3)]);spr('q_thq',540,1190+8*sin(t*13)*P(t,.7,.9),1.35,w);bulge(D,Wt);const b=BK(P(t,.95,1.2));if(b>.02){limb([800,1420],[830,1250],[820+30*sin(t*14),1130],40);ball(820+30*sin(t*14),1120,48)}}],
 [62.9,1,t=>{const k=EO(P(t,.45,.7));cam(0,-170,mix(330,460,E(t/1.3)));plate('after');man('wf','flat',910,1660,.72,{flip:1,...hug2});nh(t<.3?'flat':t<.95?'talk':'smug',430,1660,.84,{L:[[-280,-880],[mix(-200,-370,k),mix(-760,-960,k)]],R:[[280,-880],[mix(200,370,k),mix(-760,-960,k)]],front:1,bob:-12*k})}],
-[64.25,1,t=>{const k=E(P(t,.45,1.15));cam(mix(-40,330,k),mix(-120,-110,k),mix(330,300,k));plate('after');nh(t<.5?'flat':'side',430,1660,.84,{...hug2,h:.06*k});cann(-60,1560,.7,-.7);if(k>.6){const b=abs(sin(t*7));at();arrow(1010,560-40*b,0,.75)}}],
+[64.25,1,t=>{const k=E(P(t,.45,1.15));cam(mix(-40,215,k),mix(-120,-110,k),mix(330,340,k));plate('after');nh(t<.5?'flat':'side',430,1660,.84,{...hug2,h:.06*k});cann(-60,1560,.7,-.7);if(k>.6){const b=abs(sin(t*7));at();arrow(998,590-40*b,0,.7)}}],
 ];
