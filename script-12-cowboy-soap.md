@@ -25,3 +25,6 @@ Then the gold rains back into the wagon. And his socks? Spotless.
 ## Real or made up
 - Real: prisoners washing clothes at the Lady Knox Geyser in New Zealand found that soap made it erupt. https://en.wikipedia.org/wiki/Lady_Knox_Geyser
 - Made up: the cowboys, the bandits and the jokes. A real geyser can take a while to react, and soaping hot springs is banned in many parks.
+
+## Voice
+Upbeat voice made with Kyutai Pocket TTS (weights CC-BY-4.0, https://github.com/kyutai-labs/pocket-tts), started from a computer-made sample. No real person's voice was copied and no pitch effects were used.

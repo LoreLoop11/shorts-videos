@@ -3,7 +3,7 @@ NM=sys.argv[1]; SRC=open('../v5/audio.py').read().replace('../vo16/','../vo_'+NM
 SRC=SRC.replace("assert len(cuts)==49,len(cuts)","")
 i=SRC.index("P(thud(70),0,.7)"); j=SRC.index("# music:")
 k=SRC.index("def mood(t):"); k2=SRC.index("while t<END:")
-TUN={'bird':-2,'bus':-5,'rock':0,'bird2':3,'rock2':5,'duck':2,'fire':-1,'jail':4,'soap':-3}[NM]
+TUN={'bird':-2,'bus':-5,'rock':0,'bird2':3,'rock2':5,'duck':2,'fire':-1,'jail':4,'soap':-3,'soap4':-3}[NM]
 SRC=SRC.replace("def pl(m,d=.5): f=440*2**((m-69)","def pl(m,d=.5): f=440*2**((m+TUN-69)").replace("def bs(m,d=.45): f=440*2**((m-69)","def bs(m,d=.45): f=440*2**((m+TUN-69)").replace("2**((m-69)/12)*(1+q)","2**((m+TUN-69)/12)*(1+q)")
 i=SRC.index("P(thud(70),0,.7)"); j=SRC.index("# music:"); k=SRC.index("def mood(t):"); k2=SRC.index("while t<END:")
 exec(SRC[:i])
@@ -60,7 +60,9 @@ if NM=='jail':
     P(cricket(.8),62.8,.4);P(whoosh(.3),63.75,.6);P(thud(80),64.02,.8);jing(64.07)
     P(thud(60),65.12,.5);P(whoosh(.3),65.4,.6);P(thud(80),65.83,.7);jing(65.87);P(leafs(.4),65.9,.35)
     M=[(2.3,'L'),(4.6,'T'),(10.4,'L'),(12.25,'S'),(15.15,'L'),(18.3,'S'),(18.9,'S'),(24.7,'T'),(26.6,'S'),(29.7,'H'),(32.95,'G'),(37.4,'T'),(39.0,'S'),(42.2,'L'),(45.45,'S'),(49.0,'L'),(52.3,'D'),(56.2,'L'),(58.2,'T'),(59.2,'S'),(62.7,'T'),(65.1,'S'),(99,'L')]
-elif NM=='soap':
+elif NM in('soap','soap4'):
+    if NM=='soap4':
+        import json as js_;MP_=js_.load(open('../vo_soap4/t.json'))['map'];mp_=lambda t:float(np.interp(t,[a for a,_ in MP_],[b for _,b in MP_])) if t<90 else t;P0_=P;P=lambda x,t,*a:P0_(x,mp_(t),*a)
     scr=lambda a,b_,g=.35:[P(squeak(.11,700+140*(i%2)),a+i*.21,g*.45) or P(bub(.2,4),a+i*.21,g) for i in range(max(1,int((b_-a)/.21)))]
     gal=lambda a,b_,g=.5:[P(wood(150+30*(i%3),.09),a+i*.115+(.03 if i%3==2 else 0),g*(1 if i%3 else .7)) for i in range(int((b_-a)/.115))]
     neigh=lambda t,g=.5:P(voicey(.75,620,((900,1),(1900,.7),(2900,.4)),vib=13)[:int(.75*SR)],t,g)
@@ -104,6 +106,7 @@ elif NM=='soap':
     P(whoosh(.2),62.45,.5);[P(ding(m,1.1),62.85+i*.08,.26) for i,m in enumerate((84,88,91,96))];P(squeak(.4,900),63.05,.4);P(thud(45,.6),63.45,1.2);P(tada(),63.12,.3)
     P(spl(.4),63.99,.6);scr(64.05,65.3,.5)
     M=[(5.08,'T'),(10.05,'L'),(14.75,'L'),(18.78,'T'),(20.4,'S'),(21.95,'D'),(26.2,'H'),(30.4,'L'),(34.65,'T'),(38.7,'S'),(43.5,'H'),(48.3,'L'),(53.35,'T'),(57.75,'S'),(60.6,'D'),(62.35,'H'),(99,'L')]
+    if NM=='soap4': M=[(mp_(a),b) for a,b in M]
 elif NM=='fire':
     def lp(x,k): return np.convolve(x,np.ones(k)/k,'same')
     def crk(d,g=1.,seed=0):
