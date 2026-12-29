@@ -1,6 +1,6 @@
 # The Worst Part of This Prison Is Leaving
 
-**Status:** video finished, not posted. Thumbnail not chosen yet.
+**Status:** queued to post December 29, 2026 as "This Guard Can't Get Anyone to Leave", thumbnail 1.
 
 ## Script
 
@@ -33,5 +33,5 @@ Based on Prison Inside Me, a retreat in Hongcheon, South Korea, as reported arou
 
 ## Post
 
-- **Title and description:** The Worst Part of This Prison Is Leaving
+- **Title and description:** This Guard Can't Get Anyone to Leave
 - **Tags:** korea, south korea, prison, fake prison, prison inside me, burnout, weird jobs, work life, strange places, interesting facts, animated story, storytime animation, funny animation, animation shorts, gary

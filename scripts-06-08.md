@@ -68,6 +68,7 @@ Now his son wants a house by the ocean
 **Files:** `bird-fell-v2.mp4`, `rock-said-no-v2.mp4`.
 
 ## 1. The Bird Fell. Everybody Ran (told by the bird)
+**Status:** queued to post December 29, 2026 as "My Job Is to Pass Out Before You Do".
 My job is to pass out before you do.
 I'm a canary. I work in a coal mine. The pay is seeds.
 This is Gary. It's his first day, and he thinks I'm his pet.
