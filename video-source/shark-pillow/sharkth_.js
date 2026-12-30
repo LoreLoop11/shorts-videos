@@ -15,7 +15,7 @@ const HUG={L:[[-250,-760],[-90,-640]],R:[[250,-760],[90,-640]]};
 // wooden plank from x0 to x1, tilted by r round x0
 const plk=(x0,x1,y,r=0,cut=0)=>{at();g.save();g.translate(x0,y);g.rotate(r);const w=x1-x0,q=g.createLinearGradient(0,0,0,54);q.addColorStop(0,'#eeb070');q.addColorStop(.3,'#c98a4a');q.addColorStop(1,'#8a5230');rrect(0,0,w,50,10,q,15);ink(5,'rgba(90,40,20,.55)');for(let i=0;i<w/150-1;i++){g.beginPath();g.moveTo(20+i*150,20+8*(i%2));g.lineTo(100+i*150,20+8*(i%2));g.stroke()}g.restore()};
 // front water: wavy surface at y, covers everything below
-const SEA0=925,RAIL0=1135;
+const SEA0=1388,RAIL0=1135;
 const shadowB=(x,y,w,h)=>{at();g.fillStyle='rgba(10,4,20,.45)';g.beginPath();g.roundRect(x,y,w,h,34);g.fill()};
 const SEA=(y,s,dx,fl,a=1)=>{at();g.save();g.globalAlpha=a;g.translate(540+dx,y);g.scale(fl?-s:s,s);g.drawImage(IMG.seafg,-702,-SEA0,1404,2496);g.restore()};
 const wat=(y,a=1)=>{SEA(y-26+9*sin(T*2.1),1.75,60*sin(T*.55),1,a);S0();at();SEA(y+14+12*sin(T*2.6+1.4),2.1,80*sin(T*.7+2)-40,0,a)};
