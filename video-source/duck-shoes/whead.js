@@ -1,0 +1,11 @@
+const pc=(n,R)=>{at();g.save();g.beginPath();R.forEach(r=>g.rect(...r));g.clip();plate(n);g.restore()};
+const ph=(a,b,q,s=.4,r=0,dy=0)=>({R:[a,b],front:1,prop:()=>{spr(q,b[0],b[1]+dy,s,r);ball(b[0],b[1])}});
+const night=(a=.62)=>tint('#4a56b0',a);
+const dash=(w=12,c='rgba(255,255,255,.95)')=>{ink(w,c);g.setLineDash([26,24]);g.lineDashOffset=-T*60};
+const bubl=(x,y,w,h,t,f)=>{const b=BK(t);if(b<.02)return;at();g.save();g.translate(x,y);g.scale(b,b);for(const[e,c]of[[10,K],[0,'#fff']]){g.fillStyle=c;for(let i=0;i<16;i++){const a=i/16*6.283;g.beginPath();g.arc(Math.cos(a)*w,sin(a)*h,h*.34+e+5*sin(T*3+i),0,7);g.fill()}g.beginPath();g.ellipse(0,0,w+4,h+4,0,0,7);g.fill()}g.beginPath();g.ellipse(0,0,w*1.12,h*1.12,0,0,7);g.save();g.clip();f();g.restore();ink(9);g.stroke();g.restore()};
+const dots=(L,t)=>{at();L.forEach(([x,y,r],i)=>{const k=BK(P(t,i*.05,i*.05+.15));g.fillStyle='#fff';ink(10);g.beginPath();g.arc(x,y,r*k,0,7);g.fill();g.stroke()})};
+const mix2=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
+const floatB=(x,y,w,h,n=8,sd=0)=>{at();for(let i=0;i<n;i++){const u=(T*(.35+.3*rnd(i+sd))+rnd(i*5+sd))%1,r=(12+22*rnd(i*2+sd))*sin(u*3.14);const X=x+(rnd(i*3+sd)-.5)*w+22*sin(T*3+i),Y=y-h*u;g.globalAlpha=.9;g.fillStyle='rgba(255,220,240,.45)';ink(6,'rgba(255,255,255,.95)');g.beginPath();g.arc(X,Y,Math.max(1,r),0,7);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(X-r*.35,Y-r*.35,r*.2,0,7);g.fill();g.globalAlpha=1}};
+const steam=(x,y,w,h,n=9,a=.5)=>{at();for(let i=0;i<n;i++){const u=(T*.4+i/n)%1;g.globalAlpha=a*sin(u*3.14);g.fillStyle='#fff';g.beginPath();g.arc(x+(rnd(i)-.5)*w+40*sin(T+i*2+u*4),y-h*u,30+60*u,0,7);g.fill()}g.globalAlpha=1};
+const bubA=(x,y,z,t,s,c='#ffd23a')=>qm(x,y,z,t,c,s);
+const boom_=(x,y,t,r=300,c='#ffd23a')=>{const k=BK(P(t,0,.12))*(1-P(t,.3,.42));if(k<=0)return;at();g.save();g.translate(x,y);g.rotate(.15);g.scale(k,k);for(const[q,f]of[[1,'#ff6a3a'],[.66,c]]){g.fillStyle=f;ink(17);g.beginPath();for(let i=0;i<20;i++){const a=i*.314,R=(i%2?.55:1)*r*q;g.lineTo(Math.cos(a)*R,sin(a)*R)}g.closePath();g.stroke();g.fill()}txt('BANG!',0,4,r*.46,'#fff',K);g.restore()};

@@ -1,0 +1,6 @@
+const vgn=(a,c='20,8,40')=>{S0();const q=g.createRadialGradient(540,900,520,540,960,1250);q.addColorStop(0,`rgba(${c},0)`);q.addColorStop(1,`rgba(${c},${a})`);g.fillStyle=q;g.fillRect(0,0,1080,1920)};
+const TH=[
+['you can hear them coming',()=>{T=.05;cam(0,40,110);plate('blkn');dk('d4','mad',170,1450,.66,{legs:tip(2),...TIPA,sz:.70});dk('d3','mad',910,1450,.66,{legs:tip(4),...TIPA,sz:.70});dk('d1','mad',540,1720,1.0,{legs:tip(0.3),...TIPA,sz:.86});yel(540,1560,700,.34);vgn(.3)}],
+['then it got very quiet',()=>{T=.3;cam(-20,90,170);plate('hole');beam(700,1250,-2.7,.3,1500,.3);man('wn','shock',770,1800,.84,{...torch(),flip:1});yel(200,1300,560,.34);vgn(.3)}],
+['he kept his shoes',()=>{T=.4;cam(0,-40,150);plate('woodd');man('wn','oh',190,1500,.60,{...HIP});man('gd','shock',905,1500,.60,{...HIP});dk('d1','side',540,1660,.94,{...HIP,sz:.86});yel(540,1650,640,.36);vgn(.3)}]];
+window.thumb7=(v,c)=>{NT=0;S0();g.globalAlpha=1;g.clearRect(0,0,1080,1920);TH[v][1]();S0();g.globalAlpha=1;if(!c)return;g.font='900 84px LF';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=8;g.shadowOffsetY=6;g.lineWidth=20;g.strokeStyle='#000';g.strokeText(TH[v][0],540,1345);g.shadowColor='transparent';g.fillStyle='#fff';g.fillText(TH[v][0],540,1345)};
