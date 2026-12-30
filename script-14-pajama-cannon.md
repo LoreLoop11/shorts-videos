@@ -1,6 +1,6 @@
 # Cannon at a mountain in pajamas
 
-**Title / description:** His Wife Asked What the Mountain Did. He Kept Aiming
+**Title / description:** The Whole Town Begged Him Not to Fire. He Covered the Cat's Ears
 
 **Other title options:** He Shot the Mountain Above His Own House, in Pajamas / The Whole Town Tried to Stop Him. The Cat Didn't
 
