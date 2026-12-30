@@ -1,10 +1,10 @@
 # Shark plank and pillow
 
-**Title / description:** He Asked the Pirates for a Pillow. It Was for the Shark
+**Title / description:** Never Give a Prisoner a Pillow on the Plank
 
 **Other title options:** Pirates Gave Him One Last Wish. He Tucked In a Shark / Never Let a Prisoner Bring a Pillow to the Plank
 
-**Tags:** pirates, pirate ship, walk the plank, shark, great white shark, shark attack, tonic immobility, orca, killer whale, funny animation, animated story, storytime, crazy facts, did you know, animal facts, ocean facts, shorts
+**Tags:** pirates, pirate ship, walk the plank, pirate story, shark, great white shark, shark attack, shark facts, tonic immobility, killer whale, ocean facts, animal facts, interesting facts, did you know, animated story, storytime animation, animation shorts, funny animation, cartoon story, explained
 
 ## Script
 He's walking the plank with a shark right below him, and he asks the pirates for a pillow.
