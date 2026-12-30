@@ -31,4 +31,4 @@ Now the prisoner has the ship, and the captain has the pillow, with a shark righ
 - Made up: the pirates, the pillow and the jokes. A real shark can take up to a minute to go limp, and nobody should try it.
 
 ## Voice
-The channel's Original voice (Kokoro). No real person's voice was copied.
+The channel's Original voice (Kokoro) with a drier, more serious delivery that changes mood line by line. No real person's voice was copied.
