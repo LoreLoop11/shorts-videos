@@ -1,7 +1,7 @@
 # Gary voice catalog
 
 Voices 1 to 5 start from an ElevenLabs text-to-speech download (library voice "Mike - 2D, 3D, POV Storytime").
-For every new video: make the script's audio in ElevenLabs with that voice (stability 50, similarity 75), then apply the recipe.
+For every new video: generate the script through the ElevenLabs API with voice ID `zfc8CJQpe8Kqyl0vvCzo` (stability 0.5, similarity 0.75), then apply the recipe.
 
 First step for all of them: shorten any silence longer than about 0.13 s (keep 0.16 s for long pauses).
 
