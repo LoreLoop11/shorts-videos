@@ -2,9 +2,9 @@
 
 **Title / description:** Whatever You Do, Don't Let the Mayor Celebrate
 
-**Channel:** LoreLoop
+**Channel:** Gary
 
-**Tags:** oil well fire, oil well, burning oil well, dynamite, explosion, oil field, firefighter, fire science, oil rig, science facts, history facts, interesting facts, did you know, animated story, storytime animation, animation shorts, funny animation, cartoon story, explained, how it works, LoreLoop
+**Tags:** oil well fire, oil well, burning oil well, dynamite, explosion, oil field, firefighter, fire science, oil rig, science facts, history facts, interesting facts, did you know, animated story, storytime animation, animation shorts, funny animation, cartoon story, explained, how it works, gary
 
 ## Script
 His oil well is on fire, and he's walking straight at it with a box of dynamite.
