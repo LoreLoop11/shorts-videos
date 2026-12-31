@@ -59,8 +59,8 @@ export const chunk=(t,t0,o,p,v,w)=>{const g=t-t0;o.visible=g>=0;if(g<0)return;o.
 export const FOLLOW=[];
 let shk=0;export const shake=v=>{shk=Math.max(shk,v)};
 export function look(p,t,fov=50,roll=0){CAM.position.set(...p);CAM.up.set(sin(roll),0,cos(roll));CAM.lookAt(...t);if(CAM.fov!=fov){CAM.fov=fov;CAM.updateProjectionMatrix()}CAM.updateMatrixWorld(true)}
-export function begin(){pn=sn=0;shk=0;for(const l of PL)l.intensity=0;U.wet.value=0}
-export function draw(tm,grounds,flush){const n=Math.round(tm*30);if(shk){CAM.position.x+=(rnd(n*3+1)-.5)*shk;CAM.position.z+=(rnd(n*5+2)-.5)*shk;CAM.rotateZ((rnd(n*7+3)-.5)*shk*.12);CAM.updateMatrixWorld(true)}
+export const BL={v:0};export function begin(){BL.v=0;pn=sn=0;shk=0;for(const l of PL)l.intensity=0;U.wet.value=0}
+export function draw(tm,grounds,flush){const n=Math.round(tm*30);if(shk){const w=(a,b)=>sin(tm*a)*.6+sin(tm*b+1.3)*.4;CAM.position.x+=w(41,67)*shk*.32;CAM.position.z+=w(47,59)*shk*.32;CAM.rotateZ(w(37,53)*shk*.035);CAM.updateMatrixWorld(true)}
  flush();U.T.value=tm;sky.position.copy(CAM.position);const f=new T.Vector3();CAM.getWorldDirection(f);const fc=SUN.f||[CAM.position.x+f.x*7,CAM.position.y+f.y*7,0];const R=SUN.r;sun.target.position.set(...fc);sun.position.set(fc[0]+cos(SUN.az)*cos(SUN.el)*60,fc[1]+sin(SUN.az)*cos(SUN.el)*60,fc[2]+sin(SUN.el)*60);const s=sun.shadow.camera;s.left=s.bottom=-R;s.right=s.top=R;s.near=5;s.far=130;s.updateProjectionMatrix();sun.target.updateMatrixWorld();
  W.traverseVisible(o=>{if(o.isCloud){o.up.set(0,0,1);o.lookAt(CAM.position);o.material.color.copy(U.fig).lerp(new T.Color('#3a5aa8'),U.night.value*.85)}});
  PG.count=pn;PG.instanceMatrix.needsUpdate=true;pca.needsUpdate=true;SG_.count=sn;SG_.instanceMatrix.needsUpdate=true;
