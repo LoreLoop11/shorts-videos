@@ -22,6 +22,14 @@ def loop(n,t0,t1,db,fi=.25,fo=.35,lp=None):
     if lp:y=bp(y,30,lp)
     y=y/np.sqrt((y**2).mean())*10**(db/20);i,o=int(fi*SR),int(fo*SR);y[:i]*=np.linspace(0,1,i);y[-o:]*=np.linspace(1,0,o);put(fx,y,t0)
 Q=lambda x,t,db,p=0:put(fx,x/(np.abs(x).max()+1e-6)*10**(db/20),t,1,p) # synth accent by peak
+def rush(t0,t1,tail,db,hi):
+    """wind noise from t0, swelling to t1, then fading over `tail`; gusty, slightly different left and right"""
+    n=int((t1-t0+tail)*SR);g=np.random.default_rng(int(t0*100));T_=np.arange(n)/SR;D_=t1-t0
+    e=np.where(T_<D_,.45+.55*(T_/D_)**1.5,np.clip(1-(T_-D_)/tail,0,1)**2)*np.clip(T_/.08,0,1)
+    gust=1+.28*np.sin(T_*2*np.pi*3.1+1)*np.sin(T_*2*np.pi*1.3)+.14*np.sin(T_*2*np.pi*7.3)
+    for p in(-.6,.6):
+        x=bp(g.standard_normal(n),160,900)*1.0+bp(g.standard_normal(n),900,hi)*(.35+.5*e);x=x*e*gust;H=4800
+        m_=max(np.sqrt((x[i:i+H]**2).mean()) for i in range(0,n-H,H));put(fx,x/m_*10**(db/20),t0,1,p)
 J=json.load(open(f'../vo_{NM}/t.json'));LN,WD=J['lines'],J['words'];DUR=J['dur']
 def a_(l,w=None,d=0):
     s,e=LN[l-1][:2]
@@ -63,6 +71,8 @@ else:
     hit=a_(3,'hit')+.22;Q(thud(60,.4),hit,-9);F('j_alarm',hit+.05,-19,1.2,s0=1.18,d=.62,fo=.05);F('j_alarm',hit+.75,-22,1.2,s0=1.18,d=.62,fo=.05);F('j_fly',a_(3)+3.44,-15,.6,fo=.8);Q(pop(300),a_(3,'matter'),-18)
     # 3 the hook grabs
     F('j_fly',a_(4)+.1,-24,.4,d=1.2,fo=.4,lp=1500);F('j_land',a_(4,'hook')+.75,-13,.9,fo=.5);Q(clank(.8,260),a_(4,'grabs')+.45,-14);Q(ding(84,.6),a_(4,'seconds')+.1,-19)
+    # riding in: air tearing past, buffeting, dies away as the wire stops him
+    rush(a_(4)-.05,a_(4,'hook')+.05,1.7,-17,3200)
     loop('j_sea',a_(5),a_(7),-34);Q(pop(520),a_(5,'score')-.05,-12);Q(ding(88,.8),a_(5,'score'),-17)
     F('j_fly',a_(6)+.35,-18,.5,d=1.2,fo=.4,sp=1.2);Q(ding(48,1.4),a_(6,'dark'),-15)
     # 4 the best pilot
@@ -80,6 +90,7 @@ else:
     Q(ding(50,1.6),a_(13,'wheels')+.1,-13)
     loop('j_cock',a_(14),a_(15),-36,fi=.05);[Q(cricket(.7),a_(14)+.55+i*.75,-25) for i in range(2)]
     # 7 round again, wheels down
+    rush(a_(15)-.05,a_(15,'lands')+.30,1.0,-23,1800)
     F('j_fly',a_(15)+.5,-21,.6,d=1.6,fo=.5,sp=.8,lp=3000);F('j_gear',a_(15,'come')+.1,-17,0);F('j_land',a_(15,'lands')+.42,-14,.85,fo=.3)
     # 8 he walks up
     loop('j_sea',a_(16),a_(18),-34);Q(thud(60,.3),a_(16)+.5,-12);w0=a_(16,'he')+.55;n=int((a_(16,'you')+.2-w0)/.24);[Q(thud(95+12*(i%2),.12),w0+.1+i*.24,-16) for i in range(n)];Q(whoosh(.2),a_(16,'salutes')-.15,-17);Q(thud(80,.15),a_(16,'salutes')+.06,-15)
