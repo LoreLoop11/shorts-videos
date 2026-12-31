@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/444843484569/scratchpad/w3; python3 mkth.py && (for n in pit jet; do timeout 150 node runth.js th_$n one 0.2 1.2 & done; wait); montage o_th_pit/00[01].jpg o_th_jet/00[01].jpg -tile 4x -geometry 640x+3+3 ../ideas/th/s.jpg
