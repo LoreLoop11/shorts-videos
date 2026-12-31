@@ -47,7 +47,7 @@ def racer2(steer=0,hot=0,helm=1):
     for s in(-1,1): P(prism([(-.24,.06),(-.26,.30),(.30,.48),(.46,.46),(.50,.06)],s*1.075,s*1.10,RC,bev=.01,w=.008),rm); B((s*1.105,.12,.26),(.012,.42,.12),WT,w=0); text('ZOOM',(s*1.114,.12,.26),.12,RC,(H,0,s*H)); [rod((s*(.55+.2*k),-.05,.20),(s*(.55+.2*k),.32,.36),.010,'#20202c',w=0) for k in range(2)]
     # nose and tub
     P(loft([(-.20,.33,.055,.045),(-.12,.34,.10,.07),(.1,.37,.145,.10),(.7,.47,.19,.15),(1.4,.57,.25,.21),(2.0,.65,.32,.27),(2.4,.67,.37,.31),(3.1,.68,.40,.33),(4.4,.62,.36,.28),(5.4,.52,.16,.17)],RC,n=44,w=.012),rm); P(loft([(-.215,.33,.03,.025),(-.17,.332,.075,.056),(.04,.36,.138,.093)],WT,n=44,w=.006),wm)
-    P(loft([(.62,.462,.189,.146),(.70,.476,.197,.154),(.78,.486,.203,.160)],WT,n=44,w=0),wm); cyl((0,.98,.725),.145,.02,WT,(-.13,0,0),w=.006,v=40); text('7',(0,.95,.742),.25,NV,(.0,0,0)); text('GARY',(0,1.52,.832),.17,WT,(-.12,0,0)); [B((s*.10,1.0+k*.18,.70+k*.022),(.012,.12,.004),NV,w=0,rot=(-.13,0,0)) for s in(-1,1) for k in range(0)]
+    P(loft([(.62,.462,.189,.146),(.70,.476,.197,.154),(.78,.486,.203,.160)],WT,n=44,w=0),wm); cyl((0,.98,.725),.145,.02,WT,(-.13,0,0),w=.006,v=40); text('7',(0,.95,.742),.25,NV,(.0,0,0)); text('GARY',(0,1.50,.838),.17,WT,(.20,0,0)); [B((s*.10,1.0+k*.18,.70+k*.022),(.012,.12,.004),NV,w=0,rot=(-.13,0,0)) for s in(-1,1) for k in range(0)]
     for s in(-1,1): rod((s*.17,.12,.2),(s*.10,.18,.36),.025,'#20202c',w=.006)
     # cockpit rim, screen, wheel, belts
     P(loft([(2.18,.94,.24,.05),(2.35,.985,.34,.07),(3.0,1.02,.37,.09),(3.2,1.03,.33,.07)],NV,n=36,w=.008,m=None),nm); B((0,2.66,1.05 if helm else .93),(.50,.86,.10),'#12121a',bev=.05,w=.0); 
@@ -104,58 +104,6 @@ def mancar(z=1.35,at_=(0,0,0),rz=0,rx=0,**k):
     e=grp(lambda:racer2(**k),at_,rz,z); e.rotation_euler=(rx,0,rz); return e
 Z=1.45
 def cam_front(a=0): look((-.55+.25*a,-5.5+.5*a,.80),(.30,4,1.75),23)
-# ---------- pit lane shots
-if W=='p_in': # first scene: car thunders in at him
-    pitset(); e=mancar(Z); lamp((-2,-5,3.6),150,(1,.96,.88),1.4)
-    def f(k): y=.25+15.5*(1-k)**1.8; e.location=(.55,y,0); cam_front(k); mark('man',(-.95,-1.35,0)); mark('nose',(.55,y-.3,.3))
-    seq_('pin',f,26)
-if W=='p_inw':
-    pitset(1); e=mancar(Z,hot=1); lamp((-2,-5,3.6),190,(.85,.9,1),1.4)
-    def f(k): y=1.2+24*(1-k)**1.5; e.location=(.55+.5*math.sin(k*8)*(1-k),y,0); e.rotation_euler=(0,0,.30*math.sin(k*9+.6)*(1-k*.6)); cam_front(k); mark('man',(-.95,-1.35,0)); [mark('w%d'%s,(.55+s*1.45,y+1.5,.0)) for s in(-1,1)]
-    seq_('pinw',f,22)
-if W in('p_sd','p_sdw'): # from the side: the nose, the jack, the man
-    pitset(W=='p_sdw'); e=mancar(Z,(0,0,0),H); lamp((-2,-4.6,3),170,(1,.96,.9),1.3)
-    look((-2.35,-4.4,.62),(-.65,4,1.75),24)
-    def f(k): x=-.35+7.5*(1-k)**2; e.location=(x,.6,0); mark('man',(-2.05,.35,0)); mark('nose',(x-.3,.6,.34)); mark('fw',(x+1.5,-.85,0))
-    e.rotation_euler=(0,0,-H)
-    if W=='p_sd': f(1); plate_('psd',kids(e))
-    else: seq_('psdw',f,18)
-if W=='p_up': # nose lifted on the jack, seen from the front corner
-    pitset(); e=mancar(Z,(0,0,0),0,-.075); e.location=(0,.1,.03); lamp((-3,-4,3),200,(1,.96,.9),1.3); look((-3.3,-3.1,.80),(.55,3.0,1.30),24)
-    mark('man',(-.25,-1.25,0)); [mark(n,p) for n,p in(('fl',(-2.25,1.5,0)),('fr',(2.3,1.5,0)),('rl',(-2.35,7.2,0)),('rr',(2.4,7.4,0)))]; plate_('pup',kids(e))
-if W=='p_ck': # driver's own view down the nose
-    pitset(); e=mancar(Z,helm=1); lamp((0,-9,4),200,(1,.96,.9),1.5)
-    # steering wheel and gloves
-    def whl():
-        B((0,2.30,1.13),(.34,.05,.17),'#20202c',bev=.05,w=.006,rot=(.35,0,0)); setm(B((0,2.325,1.155),(.14,.02,.08),'#ffffff',w=.003,rot=(.35,0,0)),glow('#7affb0',1.6)); [B((s*.115,2.328,1.15-k*.035),(.022,.012,.018),(RC,YE,'#4ad0ff')[k],w=.002,rot=(.35,0,0)) for s in(-1,1) for k in range(3)]; [ico((s*.18,2.34,1.12),.062,WT,3,1.25,.006,0) for s in(-1,1)]; [rod((s*.18,2.38,1.10),(s*.32,2.9,.98),.055,RC,w=.006) for s in(-1,1)]
-    g_=grp(whl,(0,0,0),0,Z)
-    def f(k):
-        y=.6+26*(1-k)**1.25; e.location=(0,y,0); g_.location=(0,y,0); look((.0,y+Z*3.95,Z*1.98),(0,y-3.2,.75),19); mark('man',(0,-1.0,0))
-    seq_('pck',f,16)
-if W=='p_drv': # driver face in the cockpit, halo in front
-    pitset(1); e=mancar(Z,helm=0); lamp((-1.6,1.2,2.9),120,(1,.95,.9),.7); lamp((1.4,1.0,2.2),50,(.6,.8,1),.6); look((-.95,1.55,1.95),(.08,4.35,1.62),30); mark('drv',(0,2.80*Z,.98*Z)); save('pdrv'); RS()
-    halo=[o for o in kids(e) if o.type in('MESH','FONT') and (lambda b:b)(1) and (sum(((o.matrix_world@Vector(q)).y for q in o.bound_box))/8<2.62*Z if o.type=='MESH' else True)]
-    bpy.context.view_layer.update(); halo=[o for o in kids(e) if o.type in('MESH','FONT') and (sum((o.matrix_world@Vector(q)).y for q in o.bound_box)/8)<2.60*Z]; plate_('pdrv'); shoot('pdrv_f',True,[o for o in S.objects if o not in halo and o.type not in('LIGHT','CAMERA')])
-if W=='p_whl': # locked front wheel sliding in the wet
-    pitset(1); e=mancar(Z,(0,0,0),0,hot=1); lamp((-3.4,-.6,1.6),130,(1,.9,.8),.6); look((-3.45,-1.35,.42),(-1.15,1.75,.80),22); mark('w',(-1.68,1.52,0)); plate_('pwh')
-if W=='p_nose': # nose touching the jack, very close
-    pitset(1); e=mancar(Z,(.0,.0,0),0); lamp((-1.8,-3.2,2.0),110,(1,.95,.9),.7); look((-1.55,-2.75,.80),(.35,.6,.85),27); mark('man',(-.15,-1.05,0)); mark('nose',(0,-.3,.48)); plate_('pno',kids(e))
-if W=='p_rear': # leaving: from behind, low
-    pitset(); e=mancar(Z,(0,0,0),math.pi); lamp((2,-4,3),160,(1,.96,.9),1.2)
-    def f(k): y=9.4+30*k**1.6; e.location=(.5,y,0); look((-.7,-1.6-2*k*0,.62),(.4,8,1.5),24); mark('man',(-1.7,2.4,0)); mark('l',(.5-1.4,y-7.2,0)); mark('r',(.5+1.4,y-7.2,0))
-    seq_('prr',f,14)
-if W=='p_top': # crew waiting all around the box, from above
-    pitset(1); lamp((0,-3,5),260,(.9,.94,1),1.6); look((-3.2,-5.6,4.9),(.3,3.4,.3),22); mark('man',(0,-1.0,0)); [mark('c%d%d'%(i,s),(s*(2.5+.35*(i%2)),.8+i*1.55,0)) for i in range(5) for s in(-1,1)]; plate_('ptp')
-if W=='p_fin': # finish line
-    pitset(0); e=mancar(Z,(0,0,0),0); e.location=(-.35,0,0); e.rotation_euler=(0,0,-.10); [B((-2.6+i*.52,-1.9+j*.52,.02),(.52,.52,.012),WT if (i+j)%2 else '#17171f',w=0,bev=0) for i in range(12) for j in range(3)]; e2=mancar(Z,(0,0,0)); e2.location=(2.0,9.5,0)
-    lamp((-3,-5,3),200,(1,.96,.9),1.3); look((-2.0,-4.1,.45),(.4,3.5,1.9),22); mark('flag',(-2.6,-.9,0)); plate_('pfn',kids(e))
-if W=='p_pod': # podium
-    sky('#1c6ad4','#5fb0f6','#d8efff','#ffffff',.36,1.0,.30,1.6); sun(3.4,(46,0,-30),(1,.95,.85)); B((0,4,-.1),(16,14,.2),'#39436a',w=0,rough=.3); B((0,6.4,3.6),(9,.3,6.4),NV,w=.014); [text(t,(x,6.22,z),.55,c) for t,x,z,c in(('GARY GP',0,5.6,YE),('ZOOM',-2.4,4.3,WT),('TURBO',2.4,4.3,WT),('GARY GP',-2.4,2.9,YE),('ZOOM',2.4,2.9,WT))]
-    for x,h,n,c in((0,1.5,'1',YE),(-2.1,.95,'2','#c8d0e4'),(2.1,.6,'3','#d88a4a')): B((x,3.6,h/2),(2.05,1.8,h),WT,w=.014,bev=.03); B((x,2.68,h/2),(1.7,.04,h*.72),c,w=.008); text(n,(x,2.64,h/2),h*.55,NV)
-    [ico((R(-5,5),R(-2.6,-1.6),R(.2,.6)),.42,random.choice((RC,YE,'#2f6fd0',WT)),2,1.1,.014,0) for _ in range(0)]; lamp((0,-1,4.5),330,(1,.97,.9),1.2); look((-1.5,-2.3,1.0),(.1,4.4,2.75),24); [mark('p%d'%i,(x,3.3,h)) for i,(x,h) in enumerate(((0,1.5),(-2.1,.95),(2.1,.6)))]; plate_('ppd')
-if W=='p_gar': # inside the garage looking out
-    pitset(); look((-9.2,-1.6,1.45),(-4.2,2.0,1.65),24); 0; mark('man',(-6.55,.75,0)); plate_('pgr')
-
 # ---------- aircraft carrier
 def jet2(gear=1,hook=1,pilot=1,burn=0,lit=0):
     g1=coat('#93a2c2',.34,.25); g2=coat('#7e8eb2',.34,.25); g3=mat('#56638a',.4,.3); P=setm; A='#93a2c2'
@@ -216,63 +164,5 @@ def desk(x=-4.75,y=1.0,on=0): # the officer's console: screen, phone, big red bu
     cyl((x+.30,y-.14,1.40),.15,.07,YE,(.32,0,0),w=.008,v=32); setm(cyl((x+.30,y-.165,1.455),.115,.10,'#ff2a2a',(.32,0,0),w=.008,v=32,bev=.03),glow('#ff2020',3 if on else .5)); [setm(cyl((x-.36+k*.13,y-.2,1.345),.03,.05,'#ffffff',(.32,0,0),w=.003),glow(('#5aff9a','#ffc42e','#6ac8ff')[k],3)) for k in range(3)]
 def lights(x=-5.3,y=9.5,red=0,s=1.0): # landing light tower
     B((x,y,1.9*s),(1.0*s,.3,2.6*s),'#20284a',w=.012,bev=.04); [setm(ico((x,y-.17,(.95+k*.46)*s),.13*s,'#ffffff',3,1,.006,0),glow('#ff2a1a' if red else('#ffb02e' if k==2 else '#12331f'),9 if red or k==2 else .3)) for k in range(5)]; [setm(ico((x+q*s,y-.05,1.87*s),.09*s,'#ffffff',3,1,.006,0),glow('#ff2a1a' if red else '#3aff8a',8)) for q in(-1.3,-1.0,-.72,.72,1.0,1.3)]; rod((x-1.4*s,y,1.87*s),(x+1.4*s,y,1.87*s),.05,'#20284a',w=.008); rod((x,y,0),(x,y,.8*s),.10,'#20284a')
-JZ=1.88 # wheels on the deck when the jet axis is this high
+JZ=1.88
 def jt(e,x,y,z,p=0,r=0,yaw=0): e.location=(x,y,z); e.rotation_euler=(p,r,yaw)
-if W in('j_in','j_nt'):
-    N=W=='j_nt'; ship('night' if N else 'dusk',0); e=grp(lambda:jet2(gear=not N,burn=N),(0,0,0),0,1.12); desk(-3.1,2.2); lights(-5.0,12,0); lamp((-2.6,-3.6,3),130,(1,.88,.74) if not N else(.7,.8,1),1.2)
-    if N: lamp((-3.1,1.2,2.6),35,(.5,1,.75),.3)
-    look((-2.35,-5.2,1.05),(.1,4,2.55),23); fl=bpy.data.objects.new('fl',bpy.data.lights.new('fl','POINT')); S.collection.objects.link(fl); fl.data.energy=420 if not N else 1100; fl.data.color=(1,.86,.7) if not N else(.75,.85,1); fl.data.shadow_soft_size=.9
-    def f(k):
-        if N: y=1.2+56*(1-k)**1.35; z=JZ*1.12+.25+3.2*(1-k)+.5*math.sin(k*9)*(1-k); x=1.3+1.1*math.sin(k*6)*(1-k); jt(e,x,y,z,-.13,.10*math.sin(k*8)*(1-k*.7))
-        else: y=-.9+36*(1-k)**1.7; z=JZ*1.12+6.2*(1-k)**1.25; x=1.75; jt(e,x,y,z,-.12*(1-k)**.4,.05*math.sin(k*8)*(1-k))
-        fl.location=(x-2.2,y-4,z+1.2); mark('man',(-2.05,-1.2,0)); mark('wh',(x+1.5,y+7.3,0)); mark('nw',(x,y+2,0)); mark('lt',(x,y+1.9,z-.85))
-    seq_('jnt' if N else 'jin',f,24)
-if W in('j_ck','j_ckn'): # the pilot's view: tiny ship
-    N=W=='j_ckn'; ship('night' if N else 'dusk'); 
-    def ckp():
-        B((0,1.5,-.62),(1.5,.9,.7),'#1c2440',bev=.12,w=.010); [ (B((x,1.03,-.40),(.40,.03,.30),'#0c1020',bev=.03,w=.006),setm(B((x,1.01,-.40),(.34,.01,.24),'#ffffff',w=0),glow(c,.7))) for x,c in((-.48,'#0f4a3a'),(0,'#123a6a'),(.48,'#0f4a3a'))]; [setm(rod((-.62+k*.06,1.0,-.42+.05*math.sin(k)),(-.56+k*.06,1.0,-.42+.05*math.sin(k+1)),.006,'#ffffff',w=0),glow('#5affb0',3)) for k in range(5)]
-        [rod((s*.22,1.2,-.28),(s*.20,1.1,.12),.018,'#39436a',w=.006) for s in(-1,1)]; rod((-.20,1.1,.12),(.20,1.1,.12),.014,'#39436a',w=.004); g_=B((0,1.12,-.06),(.40,.008,.36),'#5affb0',w=0); m=bpy.data.materials.new('hg'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value=.05; b.inputs['Base Color'].default_value=lin('#5affb0'); setm(g_,m)
-        gg=glow('#6affb8',4); [setm(rod(a,b,.0035,'#ffffff',w=0),gg) for a,b in(((-.12,1.1,-.05),(-.04,1.1,-.05)),((.04,1.1,-.05),(.12,1.1,-.05)),((-.02,1.1,-.05),(0,1.1,-.03)),((.02,1.1,-.05),(0,1.1,-.03)),((-.16,1.1,.04),(-.16,1.1,-.15)),((.16,1.1,.04),(.16,1.1,-.15)))]
-        L=[(1.02*math.cos(a),1.35-.25*math.sin(a),-.35+1.12*math.sin(a)) for a in [i*math.pi/16 for i in range(17)]]; [rod(a,b,.055,'#39436a',w=.010) for a,b in zip(L,L[1:])]; [B((s*1.05,.6,-.45),(.30,2.4,.30),'#1c2440',bev=.08,w=.010) for s in(-1,1)]
-        rod((0,.85,-.75),(0,.95,-.50),.035,'#17171f',w=.006); ico((0,.96,-.46),.075,'#2a3a2e',3,1.2,.008,0); ico((-.80,.8,-.25),.075,'#2a3a2e',3,1.1,.008,0); lamp((0,.4,.5),3.5,(.7,.85,1),.2)
-    c_=grp(ckp,(0,0,0),math.pi,1)
-    def f(k): y=-330+262*k; z=78-60*k; c_.location=(6*(1-k),y,z); c_.rotation_euler=(0,0,0); look((6*(1-k),y,z),(2.5,40,-4),20); q=cam.rotation_euler; c_.rotation_euler=(q.x-H,0,q.z+.02*math.sin(k*9)); 
-    seq_('jcn' if N else 'jck',f,14)
-if W in('j_st','j_stn'): # him at the deck edge, console and tower behind
-    N=W=='j_stn'; ship('night' if N else 'dusk'); desk(-4.35,1.35); lights(-5.2,7.5,0); lamp((-3.2,-4.4,3.2),170,(1,.88,.74) if not N else(.72,.82,1),1.2); look((-3.0,-4.9,1.35),(-1.6,4,2.35),25); mark('man',(-2.75,.2,0)); plate_('jsn' if N else 'jst')
-if W in('j_wr','j_hk','j_wrn'): # side view: the hook grabs the wire
-    N=W=='j_wrn'; ship('night' if N else 'dusk'); e=grp(lambda:jet2(),(0,0,0),0,1.0); lamp((-5,-2,3),220 if not N else 620,(1,.86,.7) if not N else(.75,.85,1),1.0)
-    if W=='j_hk':
-        jt(e,2.2,-10.85,JZ+.05,0); [rod((-3.9,.5,.1),(2.2,.62,.14),.045,'#8a92a8',w=.006),rod((2.2,.62,.14),(8.2,.5,.1),.045,'#8a92a8',w=.006)]; look((.75,2.9,.42),(2.35,-.6,.95),23); mark('hook',(2.2,.6,.1)); plate_('jhk')
-    else:
-        look((-6.0,-3.4,.95),(1.6,4.6,1.75),21)
-        def f(k): y=11-10.5*(1-(1-k)**2); jt(e,2.4,y,JZ+.45*(1-k)**2,-.09*(1-k)); mark('hook',(2.4,y+11.4,.05)); mark('wh',(.9,y+7.3,0)); mark('man',(-3.6,-.2,0))
-        seq_('jwn' if N else 'jwr',f,12)
-if W=='j_pil': # pilot through the open front of the canopy
-    ship('night',0); e=grp(lambda:jet2(1,1,0),(0,0,0),0,1.0); [setattr(o,'hide_render',True) for o in kids(e) if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('#2a4a78')]
-    for o in kids(e): 
-        if o.type=='MESH' and (lambda c:c.z>.45 and 1.9<c.y<3.6 and abs(c.x)<.5)(sum((o.matrix_world@Vector(q) for q in o.bound_box),Vector())/8) and max(o.dimensions)<.4: o.hide_render=True
-    jt(e,0,0,6); T=6; m0=snap()
-    B((0,3.62,T+.80),(.50,.16,.80),'#39436a',bev=.06,w=.008); B((0,3.52,T+1.10),(.34,.10,.22),'#7a4a3a',bev=.05,w=.006); back=snap()-m0; m1=snap()
-    prism([(1.75,T+.34),(1.80,T+.50),(2.15,T+.66),(2.45,T+.66),(2.45,T+.34)],-.42,.42,'#1c2440',bev=.04,w=.010); setm(B((-.0,2.47,T+.60),(.5,.02,.10),'#ffffff',w=0),glow('#5affb0',2)); [prism([(2.1,T+.40),(2.1,T+.60),(3.8,T+.66),(3.8,T+.40)],s*.44,s*.56,'#7e8eb2',bev=.04,w=.010) for s in(-1,1)]
-    L=[(.60*math.cos(a),3.40+.10*math.sin(a),T+.60+.92*math.sin(a)) for a in [i*math.pi/18 for i in range(19)]]; [setm(rod(a,b,.036,'#7e8eb2',w=.008),mat('#7e8eb2',.3,.2)) for a,b in zip(L,L[1:])]; fr={o for o in snap()-m1 if (sum((o.matrix_world@Vector(q)).y for q in o.bound_box)/8)<3.2}
-    lamp((-.35,2.5,T+.95),7,(.45,1,.7),.15); lamp((-1.6,.6,T+2.4),110,(.72,.84,1),.8); lamp((1.5,2.4,T+1.9),26,(1,.7,.5),.5); look((-.62,.55,T+1.22),(.06,3.0,T+.98),30); mark('pil',(0,2.95,T+.42)); mark('hd',(0,2.95,T+1.02))
-    hid=[o for o in S.objects if o.hide_render]; RS(); save('jpl'); shoot('jpl',False,hid); shoot('jpl_f',True,hid+[o for o in S.objects if o not in fr and o.type not in('LIGHT','CAMERA')])
-if W in('j_bt','j_btr','j_btd','j_btdr'): # the red button, then every light goes red
-    red=W[-1]=='r'; ship('dusk' if 'td' in W else 'night'); desk(-4.35,1.35,red); lights(-5.6,5.2,red,1.15); lamp((-3.3,-.2,2.9),32,(1,.25,.2) if red else(.8,.88,1),.5); look((-3.75,-.35,1.98),(-4.25,2.6,1.33),24); mark('btn',(-4.05,1.19,1.48))
-    if red: [setm(ico((-5.95,-12+i*3,.10),.13,'#ffffff',2,1,0,0),glow('#ff2010',18)) for i in range(36)]; lamp((-5,4,2.4),120,(1,.12,.08),.5)
-    plate_(('jbr' if red else 'jbt')+('d' if 'td' in W else ''))
-if W=='j_net': # over the side: net, sea far below
-    ship('night'); lamp((-8.4,-1.6,2.8),130,(.8,.88,1),.8); lamp((-7,3,1.6),45,(1,.4,.3),.5); look((-10.6,-3.6,2.1),(-6.6,3.2,-.55),21); mark('man',(-7.6,1.0,-.1)); mark('edge',(-6.2,1.0,0)); plate_('jne')
-if W=='j_ov': # lying in the net, the jet goes over
-    ship('night'); e=grp(lambda:jet2(0,1,0,1),(0,0,0),0,1.0); look((-7.4,-3.2,.35),(-1.2,5.2,4.3),18); fl=bpy.data.objects.new('fl',bpy.data.lights.new('fl','POINT')); S.collection.objects.link(fl); fl.data.energy=700; fl.data.color=(.85,.9,1); fl.data.shadow_soft_size=1
-    lamp((-6.6,-2.6,1.6),18,(.8,.88,1),.4)
-    def f(k): y=15-34*k; jt(e,-2.7,y,3.7+2.2*k*k,-.15,-.14); fl.location=(-5.6,y+3,1.4); mark('man',(-6.9,-.6,.0))
-    seq_('jov',f,14)
-if W=='j_pk': # parked, ladder down
-    ship('day'); e=grp(lambda:jet2(1,0,0),(0,0,0),0,1.0); jt(e,1.75,.3,JZ); lamp((-3,-4,3),180,(1,.95,.88),1.2); look((-2.6,-4.7,1.0),(1.0,4.6,2.15),22)
-    [rod((x,2.7,0),(x+.45,2.8,2.2),.03,YE,w=.006) for x in(.35,)]; [rod((.35,3.05,0),(.8,3.15,2.2),.03,YE,w=.006)]; [rod((.37+k*.075,2.7,.35+k*.36),(.37+k*.075,3.07,.35+k*.36),.022,YE,w=.004) for k in range(6)]
-    mark('man',(-2.35,-1.0,0)); mark('pil',(-.75,-.4,0)); plate_('jpk')
-
-if W in('j_g0','j_g1'): # under the belly, wheels up then wheels down
-    ship('night',0); e=grp(lambda:jet2(W=='j_g1',1,0),(0,0,0),0,1.0); jt(e,0,0,6.2,-.08,.10); lamp((-2.6,-1.0,3.4),260,(.8,.88,1),.9); lamp((2.6,4,3.2),120,(1,.6,.4),.8); look((-1.9,-1.9,3.75),(.35,4.4,5.75),20); plate_('jg'+W[-1])
