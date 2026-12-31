@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/444843484569/scratchpad/w3; n=$1; Q=12; seq 0 11 | xargs -P ${2:-3} -I{} node run3.js $n full $Q {} ; for i in $(seq -w 0 11); do echo "file '${n}_s$i.mp4'"; done > $n.txt; ffmpeg -v error -y -f concat -safe 0 -i $n.txt -c copy -movflags +faststart ${n}_full.mp4 && echo done $n
