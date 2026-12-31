@@ -29,7 +29,7 @@ let BK_='';const board=(p,L_,k=1)=>{put('sbd',p,[0,0,0],k);const key=JSON.string
 const bills=(t,c,n=20,h=2.1)=>{for(let i=0;i<n;i++){const o=set.bill[i],q=t-rnd(i)*.35;if(q<0)continue;const a=rnd(i*3)*6.28,v=.5+rnd(i+7)*.8;o.visible=true;const z=c[2]+(1.5+rnd(i+2))*q*Math.exp(-q*1.2)*1.6-.45*q*q*.55;if(z<.03){o.visible=false;continue}o.position.set(c[0]+cos(a)*v*Math.min(q,1.2)+.08*sin(q*5+i),c[1]+sin(a)*v*.7*Math.min(q,1.2)-.1,Math.min(z,h));o.rotation.set(.6*sin(q*4+i),.6*cos(q*5+i*2),i+q*1.5)}};
 const heap=(p,n=10,sd=0)=>{for(let i=0;i<n;i++){const o=set.cash.find(c=>!c.visible);if(!o)return;o.visible=true;const l=i>>1;o.position.set(p[0]+(i%2?.135:-.135)+(rnd(i+sd)-.5)*.02,p[1],p[2]+.03+l*.088);o.rotation.set(0,0,(rnd(i+4+sd)-.5)*.12)}return[-1,1].map(s=>[p[0]+s*.20,p[1]-.02,p[2]-.04])};
 // rising out of a seat: slides forward off the cushion while the legs straighten
-const rise=(n,u,f,p={},a={})=>{const[x,y]=SE[n];if(u<=0)return seat(n,f,p,a);const v=E(u);fig(n,ps('st',{h:h_,...p,lean:.12*sin(v*PI)+(p.lean||0),f:[[-60,-72*(1-v)],[60,-72*(1-v)]]}),[x,mix(y-.02,-.30,v),-.10*(1-v)+(a.hop||0)],f,{gz:0,near:.05,blob:u<.5?0:1,...a})};
+const rise=(n,u,f,p={},a={})=>{const[x,y]=SE[n];if(u<=0)return seat(n,f,p,a);const v=E(u);fig(n,ps('st',{h:h_,...p,lean:.12*sin(v*PI)+(p.lean||0),f:[[-60,-72*(1-v)],[60,-72*(1-v)]]}),[mix(x,Math.sign(x)*.90,v),mix(y-.02,-.42,E(u*1.25)),-.10*(1-v)+(a.hop||0)],f,{gz:0,near:.05,blob:u<.5?0:1,...a})};
 const tray=(u)=>{const x=1.38,y=-.20;const o=put('tray',[mix(x,x+.31,u),y,mix(.80,.94,u)],[0,mix(0,-PI/2,u),0],1);if(u<.05)put('snack',[x,y-.02,.81])};
 const shades=(g)=>{g.save();g.translate(42,-196);g.fillStyle='#17131c';g.strokeStyle='#291a24';g.lineWidth=10;for(const x of[-58,62]){g.beginPath();g.roundRect(x-50,-34,100,68,[14,14,34,34]);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x-34,-24,14,34);g.fillStyle='#17131c'}g.beginPath();g.moveTo(-110,-22);g.lineTo(114,-22);g.stroke();g.restore()};
 const label=(s,t)=>{LB=[s,t]};
@@ -58,13 +58,13 @@ async function init(){const im=(n,src)=>new Promise(r=>{const i=new Image();i.on
 let S=[];
 const plane=(p,rz)=>{put('jet',p,[0,0,rz]);set.apron.visible=true;set.apron.position.set(0,68.6,-.02)};
 function hook(t){cabin();const gv=E(P(t,.70,1.08)),up=P(t,1.22,1.62),b=.012*sin(t*5);
- const c0=[.70,-.42,1.12+b],c1=[1.38,-.36,.92],v=E(up),c2=[1.38,-.62,.98+.04*sin(t*9)];let c=mixv(mixv(c0,c1,gv),c2,v);const h=heap(c,10);
+ const c0=[.70,-.42,1.12+b],c1=[1.38,-.36,.92],v=E(up),c2=[.90,-.80,.91+.04*sin(t*9)];let c=mixv(mixv(c0,c1,gv),c2,v);const h=heap(c,10);
  const got=t>.98;h.forEach(fist);const w=h.map(w=>({w}));
  crowd({lead:0,gran:[got?'shock':'side'],lau:[t<1.25?'side':'shock'],pal:['mad'],wait:['oh'],bu:['mad'],mom:['grin']});
  const reach=E(P(t,.55,.95));rise('lead',up,got?'joy':'oh',{h:reach<1?h_.map((q,i)=>pmix({q},{q:w[i]},reach).q):w,tilt:up>0?.06*sin(t*10):0},{hold:[c[0],c[1],0],hop:up>=1?.07*Math.abs(sin((t-1.62)*9)):0});
  const rl=E(P(t,1.0,1.35));crew([.02,-.10,0],'smug',{hold:gv<.9?[c[0],c[1],0]:0},{tilt:.05,lean:.05*(1-rl),h:gv<1?w:[mixv([-60,-700],[-150,-640],rl),mixv([330,-760],[150,-640],rl)],f:[[-60,0],[60,0]]});
- if(t>1.25)bills(t-1.25,[1.30,-.02,1.75],24,2.45);
- look(CR(t,[[0,[.22,-4.35,1.55]],[.7,[.05,-3.75,1.45]],[1.3,[.25,-3.15,1.28]],[2.3,[.75,-3.0,1.10]]]),CR(t,[[0,[.50,.3,1.22]],[.7,[.62,.3,1.18]],[1.3,[1.02,.1,1.22]],[2.3,[1.12,0,1.38]]]),K(t,[[0,54],[2.3,57]]))}
+ if(t>1.25)bills(t-1.25,[.86,-.20,1.75],24,2.45);
+ look(CR(t,[[0,[.22,-4.35,1.55]],[.7,[.05,-3.75,1.45]],[1.3,[.25,-3.15,1.28]],[2.3,[.72,-3.15,1.10]]]),CR(t,[[0,[.50,.3,1.22]],[.7,[.62,.3,1.18]],[1.3,[.92,.1,1.22]],[2.3,[.86,0,1.34]]]),K(t,[[0,54],[2.3,57]]))}
 const mixv=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
 function SHOTS(){S=[
 [0,hook],
@@ -108,7 +108,7 @@ function SHOTS(){S=[
 [a_(7,'dollars'),t=>{const D=a_(8)-a_(7,'dollars');cabin();{const hh=[[-250,-1010],[250,-1010]],u=BK(P(t,0,.14));const p=[0,.55,1.12],g=card('$10,000',p,-.08,0,mix(.8,1.22,u));crew([0,.95,0],'smug',{hold:p},{h:g.map(w=>({w}))});crowd({lead:['shock',{h:hh}],gran:['shock'],lau:['shock',{h:hh}]},shocky)};shake(.06*(1-cl(t/.25)));look([0,mix(-1.7,-3.0,EO(t/D)),1.45],[0,.6,1.14],mix(62,70,EO(t/D)))}],
 // granny lets go; he goes
 [a_(8),t=>{const D=a_(8,'and')-a_(8),hd=r_(8,'hand'),gn=r_(8,'gone')-.28;cabin();const rl=E(P(t,r_(8,'lets')-.05,r_(8,'go')+.12)),H=[1.68,.12,.80],wr=[1.70,.09,.80];const u=P(t,gn-.18,gn+.05),go=E(P(t,gn+.05,gn+.38));
- crowd({gran:0,lead:0,pal:['shock']},shocky);seat('gran',t<gn?'side':'smug',{h:[{m:[{w:wr},[-150,-900],rl]},h_[1]]},{hold:[1.7,.1,0]});if(rl<.02)fist(wr);if(go<1){const x=mix(1.38,.05,go),y=mix(-.30,-1.7,go);if(go<=0)rise('lead',u,t<r_(8,'lets')+.1?'side':'joy',{h:[h_[0],u>0?h_[1]:{w:H}]},{hold:0});else fig('lead',run(go*1.6),[mix(1.38,-2.2,go),mix(-.32,-.75,go),0],'joy',{dir:-1})}
+ crowd({gran:0,lead:0,pal:['shock']},shocky);seat('gran',t<gn?'side':'smug',{h:[{m:[{w:wr},[-150,-900],rl]},h_[1]]},{hold:[1.7,.1,0]});if(rl<.02)fist(wr);if(go<1){const x=mix(1.38,.05,go),y=mix(-.30,-1.7,go);if(go<=0)rise('lead',u,t<r_(8,'lets')+.1?'side':'joy',{h:[h_[0],u>0?h_[1]:{w:H}]},{hold:0});else fig('lead',run(go*1.6),[mix(.90,-2.4,go),mix(-.42,-.75,go),0],'joy',{dir:-1})}
  for(let i=0;i<8;i++){const q=(t-gn-.05)/.6;if(q>0&&q<1)puff(1.3-i*.12-q*.3,-.3+rnd(i)*.2,.15+q*.4*rnd(i+2),.4+.6*q,.5*(1-q),'#f0ece8',i)}
  look(CR(t,[[0,[1.62,-1.35,1.05]],[r_(8,'hand'),[1.55,-1.9,1.2]],[gn,[1.35,-2.6,1.3]],[D,[1.45,-2.9,1.3]]]),CR(t,[[0,[1.68,.4,.92]],[r_(8,'hand'),[1.68,.4,1.08]],[gn,[1.35,.2,1.15]],[D,[1.45,.2,1.1]]]),52)}],
 // out in the terminal, granny is already ahead
