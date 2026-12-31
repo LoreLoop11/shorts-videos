@@ -22,8 +22,6 @@
 
 **Based on a real job:** a flagman walked back from a stopped train with a red flag or lantern, flares and small explosive caps called torpedoes, which bang under the wheels to warn the next train. The characters, the sandwich and the ending are invented. Real rules let the flagman come back when recalled.
 
-## Title options
+## Title
 
-1. The Man Who Stands in Front of Trains So You Can Sleep
-2. His Job Is to Wait for the Train That Can't See Him
-3. The Loneliest Job on the Railroad Has One Rule
+Why He Can't Leave the Tracks
