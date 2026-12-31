@@ -4,11 +4,11 @@ const CAPS=['hope it stops.',"you can't",'hope it stops.'];
 const smoke=(x,y,c)=>{for(const s of[-1,1])for(let i=0;i<9;i++)puff(x+s*(1.15+.14*i)+.1*rnd(i),y+1.6+.6*i,.25+.13*i,.8+.32*i,.46-.035*i,c,i+s)};
 function TH(){const A=(v)=>{const t=3;pit(v);if(v>1){lamp(0,[-4.4,1.5,3.0],'#ffb866',34,16);lamp(1,[-4.4,8,3.0],'#ffb866',34,16);lamp(2,[-4.4,15,3.0],'#ffb866',34,16);lamp(3,[1.4,-3.6,2.6],'#ffd9b0',9,7);lamp(4,[-2.4,-1.2,2.2],'#ffcf98',7,6)}SUN.az=v>1?-1.0:-2.0;SUN.el=.6;
  const y=.75,x=-1.12;car(set.c0,x,y,{d:.3,dip:.013,yaw:-.10});driver(set.c0,'shout',{dir:1});car(CARS[1],2.6,9,{d:1});car(CARS[2],-3.0,17,{d:1});smoke(x,y,v>1?'#ffe0cc':'#ffffff');
- him(t,'shock',{x:.46,y:-1.35,p:{lean:.08,tilt:.10,f:[[-112,0],[120,0]],hip:[10,-410]}});look([.50,-4.35,.98],[.03,.4,1.20],42,-.05)};return [
+ him(t,'shock',{x:-.02,sd:.50,y:-1.35,p:{lean:-.04,tilt:.10,f:[[-112,0],[120,0]],hip:[10,-410]}});look([.42,-4.4,1.72],[.02,.4,.72],43,-.04)};return [
 [0,()=>A(1.45)],
-[1,()=>{const t=3;pit(2,1);night();lamp(3,[-.9,-3.7,2.5],'#ffdcb0',11,7);const y=.7,x=.98;car(set.c0,x,y,{d:.3,dip:.013,yaw:.10,lit:1});set.c0.hl.forEach(l=>l.visible=false);lamp(4,[x-.1,y-1.7,.8],'#fff2cc',12,8);driver(set.c0,'shock',{dir:-1});car(CARS[1],-3.1,8,{d:1});car(CARS[2],3.4,15,{d:1});
+[1,()=>{const t=3;pit(2,1);night();lamp(3,[-.9,-3.7,2.5],'#ffdcb0',11,7);const y=.7,x=.98;car(set.c0,x,y,{d:.3,dip:.013,yaw:.10,lit:1});lamp(4,[x-.1,y-1.7,.8],'#fff2cc',12,8);driver(set.c0,'shock',{dir:-1});car(CARS[1],-3.1,8,{d:1});car(CARS[2],3.4,15,{d:1});
  for(const s of[-1,1])for(let i=0;i<8;i++)puff(x+s*(1.15+.15*i),y+1.5+.5*i,.3+.15*i,.7+.3*i,.34-.03*i,'#c4d4ff',i+s);
- him(t,'worry',{x:-.45,y:-1.30,p:{lean:-.09,tilt:-.10,f:[[-120,0],[112,0]],hip:[-10,-410]}});look([-.50,-4.35,.96],[-.03,.4,1.20],42,.05)}],
+ him(t,'worry',{x:.02,sd:-.50,y:-1.30,p:{lean:.03,tilt:-.10,f:[[-120,0],[112,0]],hip:[-10,-410]}});look([-.42,-4.4,1.72],[-.02,.4,.72],43,.04)}],
 [2,()=>A(0)]]}
 '''
 J='''
