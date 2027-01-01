@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/444843484569/scratchpad/w3
+ffmpeg -v error -y -i nana_full.mp4 -i nanb_r0.mp4 -i ../au/nana_mix.wav -filter_complex "[0:v]split=2[a][b];[a]trim=end_frame=1490,setpts=PTS-STARTPTS[a1];[b]trim=start_frame=1692,setpts=PTS-STARTPTS[b1];[a1][1:v][b1]concat=n=3:v=1[v]" -map "[v]" -map 2:a -r 60 -c:v libx264 -crf 21 -maxrate 2900k -bufsize 5800k -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart ../ideas/nana_final.mp4 && echo ok

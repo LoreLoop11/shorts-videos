@@ -1,0 +1,1 @@
+async function init(){const im=(n,src)=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);IMG[n]=c;r()};i.onerror=()=>{console.log('no img',n);r()};i.src=src||'c/'+n+'.png'});
