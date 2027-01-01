@@ -54,6 +54,23 @@ an=A(13,'and');W(an-.1,-14,.35);ta=A(13,'tailor')+.16;pd=A(13,'paid')+.12;t3=A(1
 for i,t in enumerate((ta,pd,t3)):Q(thud(60,.35),t,-10+i);coins(t+.02,4+2*i,-14);Q(ding((79,83,88)[i],.9),t,-13)
 W(aw-.1,-14,.6)
 
+# ---- sounds for the on-screen extras
+wh=lambda m,d,sl=0:(lambda T:np.sin(6.283*np.cumsum(hz(m+sl*T/d)*(1+.012*np.sin(6.283*5.5*T)))/SR)*np.clip(T/.03,0,1)*np.clip((d-T)/.06,0,1))(np.arange(int(d*SR))/SR)
+def tune(t0,t1,db=-23):
+    t=t0;i=0
+    while t<t1-.12:
+        m,d=((84,.16),(88,.16),(91,.30),(88,.16),(91,.16),(93,.34),(91,.16),(88,.30))[i%8];Q(wh(m,d),t,db,.15);t+=d+.03;i+=1
+cu=A(2,'finally')-.05;Q(pop(520,.14),cu,-14,-.3);Q(ding(84,.9),cu+.05,-16,-.3);Q(pop(640,.14),cu+.02,-15,.3);Q(ding(91,.9),cu+.12,-17,.3)
+qa=A(3,'question')-.10;Q(pop(430,.13),qa,-14,-.4);Q(pop(560,.13),qa+.10,-14,.4);Q(wh(72,.16,5),qa+.02,-22,-.3);Q(wh(75,.16,5),qa+.14,-22,.3)
+ow=A(4,'one')-.18;W(ow-.05,-15,.25);Q(clank(.45,520),ow+.22,-11);Q(thud(70,.25),ow+.22,-11);[Q(clank(.10,1900+120*i),ow+.03+.05*i,-22) for i in range(5)];Q(creak(.3,130),ow+.45,-22)
+tune(A(5,'strolls')-.05,A(6)+.05)
+sa=A(6,'stare')-.12;Q(pop(430,.13),sa,-14,-.4);Q(pop(560,.13),sa+.12,-14,.4);xq=A(6,"can't")-.05;Q(voicey(.20,105,((500,1),(1100,.5)),vib=0),xq,-15);Q(thud(70,.2),xq,-14)
+dq=dg-.25;Q(pop(480,.13),dq,-15,.4);Q(pop(600,.13),dq+.12,-15,-.4)
+n9=A(9);b9=A(9,'blinks');Q(rum(A(10)-n9-.25,220),n9+.25,-34);Q(whoosh(1.5),b9-.55,-17,.2);[Q(bp(np.random.default_rng(i).standard_normal(int(.07*SR)),1500,5200)*np.linspace(1,0,int(.07*SR))**2,b9-.45+.17*i,-20,-.6+.14*i) for i in range(9)]
+bk=nx('blanket',so);[Q(ding(96+(0,3,7,5,10,8)[i],.6),bk+.06+i*.11,-23,-.4) for i in range(6)]
+tune(A(12,'invisible')+.30,A(13)-.05,-22)
+[Q(tick(900+60*i),ten+i*.055,-15) for i in range(9)];Q(ding(72,.5),ten+.5,-15)
+
 # ---- a small room around everything, so nothing sounds pasted on
 g_=np.random.default_rng(5);rn=int(1.1*SR);T_=np.arange(rn)/SR
 def verb(x,w):

@@ -9,6 +9,7 @@ hall=d[d.index(' set.hall=grp('):d.index(' // half a storm')]
 m=open('clk_mid.js').read();P={}
 for q in re.split(r'(?m)^//@@',m)[1:]:
     k,b=q.split('\n',1);P[k.strip()]=b
+dr=re.sub(r'(?m)^const specs=.*\n','',dr) # drop the old specs
 init=P['INIT'].replace('/*SCN*/',scn).replace('/*CV2*/',c2).replace('/*FISTS*/',fi).replace('/*HALL*/',hall)
 tail=open('nana_tail.js').read()
 open('cloak.js','w').write(pre+dr+bag+P['PRE']+P['SETS']+P['GRAN']+P['SHOTS']+init+'\n'+tail)
