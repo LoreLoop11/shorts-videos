@@ -56,6 +56,11 @@ for i,(w,k) in enumerate((('one',0),('two',0),('the',0))):
 smug(ho,A(10,'and'));tense(A(10,'and'),c8,2)
 sx=A(11,'six');so=A(11,'so');light(sx,so,(64,None,None,67,None,None,66,None,None,71,None,None));build(so,A(11,'on')+.05)
 # ---- effects: only what you see
+def anvil(t,db=-7,p=0):
+    # a very heavy thing landing: falling whistle, deep hit, iron ring that dies slowly
+    d=1.7;T=np.arange(int(d*SR))/SR;x=sum(a*np.sin(6.283*f*T+i)*np.exp(-T*q) for i,(f,a,q) in enumerate(((196,.8,4.2),(523,.55,3.6),(791,.5,4.4),(1243,.42,5.2),(1987,.30,7),(2890,.22,10))))+bp(np.random.default_rng(9).standard_normal(len(T)),1500,7000)*np.exp(-T*70)*.9
+    f_=np.arange(int(.34*SR))/SR;Q(np.sin(6.283*np.cumsum(1150-1900*f_)/SR)*(f_/.34)**1.5*np.minimum(1,(.34-f_)*60),t-.34,-21,p)
+    Q(boom(1.2),t,db,p);Q(thud(42,.7),t,db,p);Q(x,t,db-5,p);Q(x[:int(.5*SR)]*np.linspace(1,0,int(.5*SR)),t+.21,db-17,p)
 burn=lambda d:bp(np.random.default_rng(3).standard_normal(int(d*SR)),60,900)*np.minimum(1,np.minimum(np.arange(int(d*SR))/SR*6,(d-np.arange(int(d*SR))/SR)*2.5))*(.8+.2*np.sin(6.283*9*np.arange(int(d*SR))/SR))
 hum=lambda d,m:sum(np.sin(6.283*hz(m)*k*np.arange(int(d*SR))/SR+.3*np.sin(6.283*3*np.arange(int(d*SR))/SR))/k**1.3 for k in(1,2,3,4))*np.minimum(1,np.minimum(np.arange(int(d*SR))/SR*5,(d-np.arange(int(d*SR))/SR)*6))
 W=lambda t,d=-19,l=.35:Q(whoosh(l),t-l*.45,d)
@@ -66,19 +71,19 @@ F('j_sea',0.05,-37,0,d=5.9,fi=.3,fo=.5)                                   # a li
 Q(creak(.5,70),.28,-23);W(A(2),-18);W(A(2,'his'),-19);Q(thud(48,.45),A(2,'stops')-.02,-13)
 # 3 the balloon: blip on "see that", hot air hum while we look inside it, a hit on each label
 Q(ding(83,.5),A(3)+.05,-17);h0=A(3,'but');h1=A(3,'basket')+.35;Q(burn(h1-h0),h0,-24);Q(hum(h1-h0,40),h0,-17);Q(hum(h1-h0,47),h0,-23)
-Q(ding(88,.7),A(3,'pulling')+.04,-15);Q(thud(70,.3),A(3,'pulling')+.03,-14);Q(thud(44,.6),A(3,'two'),-9);Q(beep(165,.4),A(3,'two'),-19);[Q(creak(.28,80+12*i),A(3,'two')+.35+i*.3,-22+i) for i in range(3)]
+Q(ding(88,.7),A(3,'pulling')+.04,-15);Q(thud(70,.3),A(3,'pulling')+.03,-14);anvil(A(3,'two')+.10,-6);[Q(creak(.28,80+12*i),A(3,'two')+.55+i*.3,-22+i) for i in range(3)]
 # 4 Doug and the anchor
 Q(twang(.35),A(4,'moves')-.05,-17);W(A(4,'except'),-14);F('j_run',A(4,'except')+.05,-28,0,d=.9);a=A(4,'anchor');Q(squeak(.3,620),a-.03,-15);Q(pop(260,.18),a,-12);W(A(4,"it's"),-15,.5);Q(squeak(.18,820),A(4,'inflatable')+.1,-18);Q(squeak(.22,700),A(4,'six')+.05,-19);Q(thud(80,.25),A(4,'needed'),-16)
 # 5 the rope, then wind and dragging
 Q(creak(.35,95),A(5,'trying')-.05,-17);Q(twang(.5),A(5,'stuck'),-15);d=A(5,'and')
 rush(d,A(5,'cake')-.12,.75,-18,2200);[Q(wood(130+15*(i%3),.1),d+.2+i*.23,-23) for i in range(8)];Q(hum(A(5,'cake')-d+.05,28),d,-16)
 # 6 party balloon
-Q(ding(79,.6),A(6,'so')+.02,-17);Q(wood(330,.1),A(6,'look'),-13);b=A(6,'eats');Q(snap(.3),b+.02,-14);Q(puffy(.25),b+.04,-13);Q(burn(1.2),b+.25,-17);Q(whoosh(1.1),b+.2,-13)
+la=A(6,'landed')+.06;W(la-.10,-17,.25);Q(wood(150,.25),la,-9);Q(thud(58,.5),la,-9);Q(creak(.3,90),la+.10,-20);tk=A(6,'take')-.10;W(A(6,'why')+.25,-16,.5);Q(ding(83,.6),tk+.05,-15);Q(hum(A(6,'look')-tk,44),tk,-17);Q(burn(A(6,'look')-tk),tk,-21);Q(wood(330,.1),A(6,'look'),-13);b=A(6,'eats');Q(snap(.3),b+.02,-14);Q(puffy(.25),b+.04,-13);Q(burn(1.2),b+.25,-17);Q(whoosh(1.1),b+.2,-13)
 # 7 giant cupcake, shelf
 Q(thud(60,.3),A(7)+.05,-15);Q(thud(70,.3),A(7,'if'),-16);o=A(7,'off');Q(thud(52,.5),o+.23,-10);Q(whoosh(1.0),A(7,'up')-.1,-12);Q(hum(1.0,44),A(7,'up')-.05,-15)
 W(c4,-18,.5);Q(tick(1100),c4+.75,-20);z=A(7,"on");Q(ding(91,.8),z+.1,-14);n=A(7,'first')-.05;Q(boom(1.1),n,-8);Q(beep(147,.45),n,-16)
 # 8 who weighs 200
-W(c5,-19);Q(pop(300,.15),A(8,'no')-.02,-16);W(yp,-16);Q(thud(46,.5),yp+.08,-10);goat(A(8,'goat')+.12,-17)
+W(c5,-19);Q(pop(300,.15),A(8,'no')-.02,-16);W(yp,-16);anvil(A(8,'goat')+.12,-6,-.15);goat(A(8,'goat')+.50,-17)
 # 9 climax
 F('j_run',L0+.05,-20,0,d=.75);rush(L0,L0+1.25,.5,-20,1800);Q(whoosh(.55),L0+.62,-12);Q(boom(1.0),L0+1.28,-7);F('j_net',L0+1.28,-19,.1)
 Q(leafs(.25),A(9,'shoe')-.06,-18);Q(thud(70,.3),A(9,'shoe')+.02,-11);Q(leafs(.25),A(9,'shoes')-.06,-18);Q(thud(62,.35),A(9,'shoes')+.02,-9);Q(creak(.8,60),A(9,'basket')+.1,-19)

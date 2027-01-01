@@ -284,6 +284,28 @@ def shoe(): # shiny black wedding shoe with a red bottom, toe toward +x, sole at
     for k in(-1,1): ico((-.012,k*.016,.140),.0085,'#f4efe4',2,1,.003,0)
     r=rod((.060,-.045,.094),(.120,-.040,.084),.004,'#8a8aa0',w=0)
     export('shoe')
+@A
+def anv(): # a real anvil with the weight painted on it. x-z plane, stands on z=0, front toward -y
+    K1,K2,K3='#4b5063','#3c4052','#8d94aa'
+    def prism(P_,y,c,bev): # front outline pushed back through y
+        n=len(P_); V=[(x,-y,z) for x,z in P_]+[(x,y,z) for x,z in P_]; F_=[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]
+        o=mesh('a',V,F_,mat(c,.34),.014); m=o.modifiers.new('b','BEVEL'); m.width=bev; m.segments=4; m.limit_method='ANGLE'; o.modifiers.move(len(o.modifiers)-1,0); return o
+    prism([(-.37,0),(.37,0),(.37,.07),(.30,.13),(.27,.17),(.27,.34),(-.27,.34),(-.27,.17),(-.30,.13),(-.37,.07)],.17,K2,.018)
+    prism([(-.36,.33),(.30,.33),(.30,.63),(-.36,.63)],.185,K1,.020); prism([(-.55,.50),(-.34,.44),(-.34,.63),(-.55,.63)],.14,K1,.016)
+    o=melt(chain([(.27,0,.530,.100),(.36,0,.540,.088),(.46,0,.555,.066),(.55,0,.570,.042),(.63,0,.582,.018)]),.011,6,lambda p:K1,.014); setm(o,mat(K1,.34))
+    B((-.06,0,.634),(.56,.32,.012),K3,bev=.005,w=.004); B((-.46,0,.632),(.13,.05,.012),'#22242e',bev=.004,w=0)
+    for x in(-.24,.24): cyl((x,-.158,.085),.022,.03,K3,(H,0,0),w=.005,v=24)
+    text('200',(-.03,-.190,.480),.285,'#ffffff'); text('POUNDS',(0,-.176,.232),.122,'#ffd23a')
+    for a,b in(((-.34,.345),(-.30,.36)),((.20,.345),(.26,.37)),((-.20,.07),(-.12,.05))): rod((a[0],-.188,a[1]),(b[0],-.188,b[1]),.004,K3,w=0)
+    export('anv')
+@A
+def lsign(): # wooden LANDED sign on two stakes, z=0 is the grass
+    for x in(-.42,.42): B((x,.02,.20),(.085,.07,1.0),'#9a6a3a',bev=.012,w=.010)
+    for i,z in enumerate((.50,.68,.86)): B((0,-.03,z),(1.22,.055,.172),('#d8a566','#cf9a5a','#dcab6e')[i],bev=.014,w=.010)
+    for x in(-.42,.42):
+        for z in(.50,.86): cyl((x,-.064,z),.018,.02,'#5a5a68',(H,0,0),w=.004,v=18)
+    random.seed(4); [rod((R(-.55,.2),-.060,z),(R(.25,.55),-.060,z+R(-.01,.01)),.0035,'#b07f45',w=0) for z in(.45,.55,.64,.72,.82,.91)]
+    text('LANDED',(0,-.068,.685),.255,'#2a1c16'); export('lsign')
 clear()
 for n in (os.environ['AS'].split(',') if os.environ.get('AS') else J):
     clear(); random.seed(21); J[n]()
