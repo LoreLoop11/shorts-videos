@@ -75,20 +75,12 @@ def thrn(): # royal throne facing -y, seat about .73 high, back to 2.7, crest to
     for k in range(7):
         a=2*pi*k/7-pi/2; x,y=cos(a)*.120,.44+sin(a)*.120; cyl((x*1.08,y+(y-.44)*.08,3.075),.036,.14,GA,r2=.003,w=.006,v=8); ico((x*1.16,y+(y-.44)*.16,3.155),.020,'#fff6d8',3,1,.004,0)
     export('thrn')
-def rim(cx,R_): # one carved lens rim, front -y
-    tor((cx,0,0),R_,.024,GA,(H,0,0),w=.007); tor((cx,-.018,0),R_*1.06,.010,GC,(H,0,0),w=.003); tor((cx,-.016,0),R_*.89,.007,GC,(H,0,0),w=.002)
-    for k in range(20): a=2*pi*k/20; ico((cx+cos(a)*R_,-.024,sin(a)*R_),.0085,GC,2,1,.0025,0)
 @A
-def gls(): # the king's all-seeing glasses, 3D, front -y, about .62 wide
+def gls(): # the king's all-seeing glasses, 3D, front -y: two separate lenses and an arched bridge
     for s in(-1,1):
-        rim(s*.165,.135)
-        # arched brow with a scroll, a sapphire at the hinge, and a folding arm with a curled end
-        tube([(s*.06,-.012,.135,.006),(s*.13,-.016,.170,.013),(s*.21,-.014,.168,.014),(s*.29,-.010,.115,.010),(s*.318,-.004,.055,.007)],GB,.004,30,10,None,.25)
-        volute((s*.300,.130),.026,-.012,s,pi/2,1.2,.007); gem((s*.318,-.020,.030),.019,SAPH); cyl((s*.325,.010,.030),.013,.050,GB,w=.004,v=14)
-        tube([(s*.325,.01,.03,.011),(s*.327,.16,.045,.011),(s*.325,.30,.045,.012),(s*.318,.37,.010,.013),(s*.312,.385,-.045,.015)],GA,.005,30,12,None,.25)
-        tube([(s*.050,.004,-.030,.007),(s*.036,.030,-.055,.011),(s*.030,.040,-.085,.009)],GC,.003,16,10,None,.3)
-    tube([(-.045,-.008,.035,.010),(-.022,-.014,.062,.013),(0,-.018,.070,.015),(.022,-.014,.062,.013),(.045,-.008,.035,.010)],GA,.005,24,12,None,.25); gem((0,-.036,.078),.022,RUBY)
-    [cyl((x,-.014,.112+h_/2),.010,h_,GC,r2=.002,w=.003,v=8) for x,h_ in((-.024,.030),(0,.046),(.024,.030))]
+        c=s*.172; tor((c,0,0),.118,.019,GA,(H,0,0),w=.008); tor((c,-.015,0),.118,.006,GC,(H,0,0),w=0)
+        tube([(s*.306,.004,.018,.012),(s*.318,.02,.020,.012),(s*.322,.10,.022,.011),(s*.322,.20,.018,.011)],GA,.006,24,12,None,.25); gem((s*.306,-.016,.018),.017,SAPH)
+    tube([(-.062,-.004,.030,.011),(-.034,-.010,.062,.013),(0,-.012,.074,.014),(.034,-.010,.062,.013),(.062,-.004,.030,.011)],GA,.007,30,14,None,.25); gem((0,-.030,.080),.020,RUBY)
     export('gls')
 def lathe(pr,n,c,at=(0,0,0),rot=(0,0,0),w=.006,rough=.25,reed=0):
     V=[(r*(1+(reed if (k%2 and 0<i<len(pr)-1 and abs(z)<.6*max(abs(q[1]) for q in pr)) else 0))*cos(k*2*pi/n),r*(1+0)*sin(k*2*pi/n),z) for i,(r,z) in enumerate(pr) for k in range(n)]
