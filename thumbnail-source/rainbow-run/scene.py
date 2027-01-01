@@ -139,6 +139,18 @@ def track(P,s0,s1,w=5,band=.9,sat=.95,val=1,e=1.1,grey=False,skip=()):
     for u in(-1,1):
         pts=[P(s0+(s1-s0)*k/120) for k in range(121)]
         if not skip: tube([p+sd*(u*w/2) for p,sd in pts],.11,mat('rail'+str(grey),(.9,.95,1),.2,.15 if grey else 1.2))
+def puff(x,y,z,k):
+    m=mat('cloud',(.93,.96,1),.9,.12)
+    for i in range(11):
+        t=(i-5)/5; ball(k*(1.15-.6*abs(t))*random.uniform(.8,1.1),m,None,(x+t*k*2.5,y+random.uniform(-.5,.5)*k,z+random.uniform(-.1,.45)*k*(1-abs(t))),(1,1,.8))
+def gate(p,sd,w,col,n):
+    m=mat('gate'+n,col,.25,1.6); fr=mat('frame',(.05,.05,.11),.3); sd=sd.normalized()
+    tube([p+sd*(w/2)*a+UP*b for a,b in((-1,0),(-1,2.6),(-.72,4.6),(0,5.5),(.72,4.6),(1,2.6),(1,0))],.34,fr)
+    tube([p+V((0,-.3,0))+sd*(w/2)*a+UP*b for a,b in((-1,0),(-1,2.6),(-.72,4.6),(0,5.5),(.72,4.6),(1,2.6),(1,0))],.15,m)
+def blocks(ps):
+    for i,(x,y,z,k) in enumerate(ps):
+        c=colorsys.hsv_to_rgb((i*.23+.05)%1,.85,1); a=[random.uniform(-.5,.5) for _ in range(3)]
+        box(k,k,k,k*.14,mat(f'blk{i%5}',tuple(v**2.2 for v in c),.25),None,(x,y,z),a); 
 def light(kind,loc,e,col=(1,1,1),size=3,target=(0,0,3)):
     l=bpy.data.lights.new('l',kind); l.energy=e; l.color=col
     if kind=='AREA': l.size=size
@@ -173,12 +185,18 @@ elif SHOT=='run':
             sp=mesh([(-.3,-.3,0),(.3,-.3,0),(.3,.3,0),(-.3,.3,0),(0,0,.75)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],False); add(sp,mat('spk',(.95,.45,.03),.25,.6),None,p+V(((q-4)*.7,0,.8)))
     for (x,y,z,tw) in((-26,62,10,.5),(30,80,22,-.6),(-34,100,30,.7)):
         track(lambda s,x=x,y=y,z=z,tw=tw:(V((x+s*.55*(1 if x<0 else -1),y+s*.3,z+3*math.sin(s*.2))),V((0,math.cos(s*tw*.3),math.sin(s*tw*.3)))),0,34,5,1.2)
+    for i,s in enumerate((27,45,67)): p,sd=P(s); gate(p,sd,7.6,[(0,.8,1),(1,.05,.6),(1,.6,0)][i],'r%d'%i)
+    for c in((-13,48,-3,3.2),(13,42,1,2.6),(20,70,16,4),(-9,80,22,3.5),(11,20,-4,2),(-10,24,-5,2.4)): puff(*c)
+    blocks([(9,24,5,1.7),(11.5,33,10,2.2),(8.5,15,1.5,1.2),(15,46,17,3),(-7,40,13,2.2),(-6,28,7,1.5),(10,52,24,2.6)])
     hero((.2,1.2,0),(0,0,R(180)),'scream',arms=((-60,0,-10,-75),(50,0,10,-75)),legs=((48,-70),(-38,-25)) and ((-50,65),(28,38)),lean=R(10))
     light('SUN',(-6,-8,14),3.6,(1,.95,.85)); cam((-.9,-15.5,9.4),(-4.0,10,2.2),36,1920,1080)
 elif SHOT=='easy':
     world('sky')
     def P(s): return V((s*.35+2*math.sin(s*.08),s,-.0+max(0,s-8)**1.3*.05)),V((1,-.25,0)).normalized()
     track(P,-14,70,5.5,1.0)
+    for i,s in enumerate((13,30)): p,sd=P(s); gate(p,sd,6.6,[(1,.05,.6),(0,.8,1)][i],'e%d'%i)
+    for c in((-5,26,3,2.2),(9,30,9,3),(-2,40,14,3),(6,12,-3,1.5),(-7,14,-3,1.8)): puff(*c)
+    blocks([(-3.6,10,6.2,1.1),(5.6,14,8.2,1.5),(-4.2,20,10.5,1.7),(4.4,6,1.2,.8),(1,26,13.5,1.7)])
     hero((0,-2,0),(0,0,R(12)),'smile',arms=((35,12,0,-70),(-12,-138,0,-20)),legs=((34,38),(-50,62)),head=(0,R(6),0),look=(-.2,0))
     light('SUN',(-5,-9,12),3.8,(1,.95,.85)); cam((-3.0,-12.2,3.9),(-1.95,0,3.45),38,1210,1080)
 elif SHOT=='hard':
