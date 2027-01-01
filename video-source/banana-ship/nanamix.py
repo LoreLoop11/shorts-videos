@@ -48,6 +48,21 @@ e0=A(11);[Q(leafs(.2),e0+.1+i*.21,-16,(-1)**i*.3) for i in range(8)];[Q(wood(190
 gr=A(11,'grab');Q(ding(91,.9),gr+.22,-13);F('j_run',gr+.35,-24,0,d=.6);Q(creak(.3,70),A(11,'throw')-.25,-17);Q(whoosh(.5),A(11,'right')+.05,-10);Q(spl(.4),A(11,'window')+.35,-21)
 # 10 saved, the cook, silence
 [Q(ding(m,.9),A(12,'did')+i*.07,-16) for i,m in enumerate((79,84,88))];W(A(12,'until')-.05,-15,.5);[Q(wood(120,.1),A(12,'cook')+i*.3,-21,-.3) for i in range(4)];Q(thud(46,.5),t3,-9);W(t3+.3,-14,.35)
+# 11 the props that act out the narration
+def coin(t,db,p=0,f=1):  # a coin landing: bright ring with a quick flutter
+    T=np.arange(int(.5*SR))/SR;Q(sum(a*np.sin(6.283*2350*f*r*T)*np.exp(-T*q) for r,a,q in((1,.7,11),(1.51,.5,14),(2.36,.35,18)))*(1+.4*np.sin(6.283*31*T)*np.exp(-T*8)),t,db,p)
+rn_=np.random.default_rng(4);pw=A(2,'pay')-.16;[coin(pw+.055*i+.42,-14-.2*i,(-1)**i*.5,.85+.3*rn_.random()) for i in range(18)];[coin(pw+.055*i+.79,-22,(-1)**i*.4,.9+.3*rn_.random()) for i in range(0,18,2)]
+mb=A(4,'easiest')+.10;W(mb-.10,-17,.3);Q(boom(.9),mb,-8);Q(thud(58,.5),mb,-9);[coin(mb+.05+.045*i,-16,(-1)**i*.4,.85+.05*i) for i in range(7)];Q(creak(.35,80),mb+.05,-20);[coin(mb+.55+.07*i,-20,(-1)**i*.5,1+.04*i) for i in range(6)]
+bw=A(5,'banana')-.06;W(bw+.05,-18,.25);[Q(ding(m,.7),bw+.16+i*.07,-13) for i,m in enumerate((76,80,83))];Q(hiss(1.0),bw+.2,-20)
+sw=A(9,'got');W(sw+.05,-18,.25);Q(clank(.3,1500),sw+.22,-20);q=sw+.28;i=0
+while q<A(10)-.05:Q(tick(1500 if i%2 else 1150),q,-13,.1);q+=.12;i+=1
+te=A(10,'gas');wk=A(10,'wake');W(te+.02,-18,.25);[Q(tick(1000 if i%2 else 1300),te+.3+i*.2,-20) for i in range(int((wk-te-.4)/.2))]
+d_=.72;T=np.arange(int(d_*SR))/SR;Q(sum(a*np.sin(6.283*f*T) for f,a in((2050,.6),(2590,.5),(3980,.25)))*(.35+.65*(np.sin(6.283*24*T)>0))*np.clip((d_-T)*9,0,1),wk-.12,-12)
+c0=A(10,'every')+.30;c1=c0+1.2;e9=A(10,'heat')-.05
+W(c0-.10,-18,.3);q=c0
+while q<e9-.1:u=(q-c0)/(e9-c0);Q(tick(900+900*u),q,-21+5*u,.2);q+=.085-.04*u
+Q(ding(91,.5),e9,-14);Q(thud(60,.4),e9,-12)
+tc=A(12,'saved')+.02;W(tc-.06,-17,.3);Q(clank(.5,900),tc,-17);Q(thud(70,.3),tc,-13);[Q(ding(m,1.0),tc+.03+i*.08,-15) for i,m in enumerate((72,76,79,84))];W(A(12,'until')-.35,-19,.3)
 # ---- a small room around everything, so nothing sounds pasted on
 g_=np.random.default_rng(5);rn=int(1.1*SR);T_=np.arange(rn)/SR
 def verb(x,w):
@@ -78,4 +93,4 @@ mix=mix*np.interp(np.arange(N),np.arange(len(gn))*k+k/2,gn)[:,None];f=int(.01*SR
 def out(n,x):
     o=wave.open(n,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());o.close()
 out('nana_mix.wav',mix);out('nana_bed.wav',bed)
-D=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('bed per 2s',' '.join('%d:%d'%(t,D(bed[t*SR:(t+2)*SR])) for t in range(0,66,2)),'peak',np.abs(mix).max())
+D=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('bed per 2s',' '.join('%d:%d'%(t,D(bed[t*SR:(t+2)*SR])) for t in range(0,int(DUR)-1,2)),'peak',np.abs(mix).max())

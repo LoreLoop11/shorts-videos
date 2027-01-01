@@ -54,7 +54,7 @@ build(L0,L0+1.3);M_(stg(40,ho-L0-1.2,420,.2),L0+1.25,-13);M_(stg(47,ho-L0-1.2,70
 for i,(w,k) in enumerate((('one',0),('two',0),('the',0))):
     q=(A(9,'basket')-.28 if w=='the' else A(9,w)-.1);e=(A(9,'two')-.1,A(9,'basket')-.28,ho)[i];M_(stg(71+(0,1,4)[i],e-q+.1,2600,.1),q,-18+2*i,.2);M_(gls(83+(0,1,4)[i],e-q+.1),q,-20+2*i,-.2)
 smug(ho,A(10,'and'));tense(A(10,'and'),c8,2)
-sx=A(11,'six');so=A(11,'so');light(sx,so,(64,None,None,67,None,None,66,None,None,71,None,None));build(so,A(11,'on')+.05)
+sx=A(11,'six');so=A(11,'so');build(sx,A(11,'for')+.06,2);M_(stg(47,.9,800,.05),A(11,'for')+.45,-19);build(so,A(11,'on')+.05)
 # ---- effects: only what you see
 def anvil(t,db=-7,p=0):
     # a very heavy thing landing: falling whistle, deep hit, iron ring that dies slowly
@@ -91,7 +91,14 @@ Q(leafs(.25),A(9,'shoe')-.06,-18);Q(thud(70,.3),A(9,'shoe')+.02,-11);Q(leafs(.25
 F('p_crowd',ho+.02,-18,.5,d=1.7,fo=.8);Q(leafs(.2),A(10,'tie')-.15,-21);g=A(10,'genius');[Q(ding(m,.9),g+.05+i*.07,-17) for i,m in enumerate((79,84,88))]
 j=A(10,'cake')+.1;Q(boom(.8),A(10,'sees'),-13);goat(j+.27,-17,2);Q(whoosh(.4),j+.24,-14);Q(thud(62,.3),j+.46,-13);Q(thud(52,.5),j+.86,-11)
 # 11 stop, Doug's moment, back on, silence
-W(c8,-17);M_(gls(88,sx-c8+.3),c8+.05,-25);M_(stg(40,sx-c8+.2,300,.1),c8+.02,-22);Q(thud(48,.5),c8+.04,-11);Q(thud(70,.3),sx+.02,-13);tw=A(11,'this')-.25;Q(whoosh(.4),tw-.08,-13);Q(squeak(.3,640),tw+.34,-13);Q(pop(260,.2),tw+.34,-12);goat(tw+1.25,-23,1,1.08)
+W(c8,-17);M_(gls(88,sx-c8+.3),c8+.05,-25);M_(stg(40,sx-c8+.2,300,.1),c8+.02,-22);Q(thud(48,.5),c8+.04,-11);tw=A(11,'for')+.06;ht=tw+.36
+# he whirls it: wind that swells, one swish each time it comes round, faster and faster
+d_=tw-sx;T=np.arange(int((d_+.35)*SR))/SR;suw=np.clip((T-.10)/(d_-.10),0,1);nzw=np.random.default_rng(8).standard_normal(len(T));Q(bp(nzw,180,1500)*suw**1.3*(.45+.55*np.cos(6.283*3*suw**1.7-6.283*3)**2)*np.clip((d_+.35-T)/.3,0,1),sx,-13)
+[W(sx+.10+(d_-.10)*(k/6)**(1/1.7),-21+1.3*k,.34-.03*k) for k in range(1,6)];Q(leafs(.5),tw-.45,-20,-.2);Q(creak(.25,120),sx+.25,-22)
+Q(whoosh(.55),tw-.10,-7);Q(whoosh(.35),tw+.06,-11,.2)
+Q(boom(.8),ht,-9);Q(squeak(.28,560),ht,-10);Q(pop(200,.25),ht+.02,-9);Q(twang(.3),ht+.05,-16);Q(creak(.35,75),ht+.08,-18,.2)
+# the leak: a rubbery raspberry of air that climbs as it flies off
+d_=so-ht-.02;T=np.arange(int(d_*SR))/SR;f_=150+170*T/d_+18*np.sin(6.283*9*T);ph=np.cumsum(f_)/SR;Q((bp(((ph%1)<.22)*1.-.22,140,2600)+.5*bp(np.random.default_rng(6).standard_normal(len(T)),1500,6000))*np.clip(T/.03,0,1)*np.clip((d_-T)*8,0,1),ht+.10,-14,-.3)
 F('j_run',so+.03,-22,0,d=.4);Q(whoosh(.35),so+.36,-13);Q(thud(58,.3),so+.68,-13);Q(creak(.45,70),so+.78,-17)
 # ---- a small room around everything, so nothing sounds pasted on
 g_=np.random.default_rng(5);rn=int(1.1*SR);T_=np.arange(rn)/SR
@@ -123,4 +130,4 @@ mix=mix*np.interp(np.arange(N),np.arange(len(gn))*k+k/2,gn)[:,None];f=int(.01*SR
 def out(n,x):
     o=wave.open(n,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());o.close()
 out('ball_mix.wav',mix);out('ball_bed.wav',bed)
-D=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('bed per 2s',' '.join('%d:%d'%(t,D(bed[t*SR:(t+2)*SR])) for t in range(0,66,2)),'peak',np.abs(mix).max())
+D=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('bed per 2s',' '.join('%d:%d'%(t,D(bed[t*SR:(t+2)*SR])) for t in range(0,int(DUR)-1,2)),'peak',np.abs(mix).max())
