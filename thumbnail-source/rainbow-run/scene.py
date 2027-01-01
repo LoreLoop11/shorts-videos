@@ -1,5 +1,5 @@
 """Original blocky character + rainbow obstacle run. usage: scene.py SHOT OUT [scale%] [samples]"""
-import bpy,sys,math,random,colorsys
+import bpy,os,sys,math,random,colorsys
 from mathutils import Vector as V, Matrix
 SHOT,OUT=sys.argv[1:3]; PCT=int(sys.argv[3]) if len(sys.argv)>3 else 100; SAM=int(sys.argv[4]) if len(sys.argv)>4 else 96
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -51,6 +51,7 @@ def clip(poly,z0,above):
             t=(z0-p[1])/(q[1]-p[1]); out.append((p[0]+t*(q[0]-p[0]),z0))
     return out
 def hero(loc=(0,0,0),rot=(0,0,0),face='scream',head=(0,0,0),arms=((0,0,0,0),)*2,legs=((0,0),)*2,look=(0,0),lean=0):
+    if os.environ.get('NOHERO'): return
     skin=mat('skin',(.78,.36,.18),.42,sss=.12); lip=mat('lip',(.55,.13,.08),.35); hair=mat('hair',(.85,.13,.015),.38)
     hood=mat('hood',(.98,.56,.02),.7); dark=mat('pants',(.035,.03,.10),.7); shoe=mat('shoe',(.9,.9,.92),.4); blk=mat('blk',(.012,.012,.018),.3)
     wht=mat('wht',(.95,.95,.95),.12); iris=mat('iris',(.10,.50,.12),.2); inn=mat('inn',(.10,.006,.010),.6); ton=mat('ton',(.75,.10,.12),.3); cy=mat('cy',(.0,.75,1),.3,2.5); tooth=mat('tooth',(.93,.90,.80),.2)
