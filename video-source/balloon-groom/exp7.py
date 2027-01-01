@@ -85,15 +85,43 @@ def muf():
     for k,(r,z) in enumerate(((.098,.135),(.080,.175),(.056,.212),(.030,.243))): setm(cyl((0,0,z),r,.055,'#ffb2c8',r2=r*.82,w=.006,v=20),mat('#ffb2c8',.4)); tor((0,0,z-.005),r*.93,.022,'#ff9ab8',w=.004)
     ico((0,0,.285),.032,'#e02040',3,1,.006,0); [B((.07*math.cos(a),.07*math.sin(a),.165+.03*(i%3)),(.022,.007,.007),('#4a9aff','#ffe040','#4fc060')[i%3],rot=(a,a,a),bev=0,w=.002) for i,a in enumerate((0,.9,1.8,2.7,3.6,4.5,5.4))]; export('muf')
 @A
-def anch(): # a big blow-up pool anchor, lying in the x-z plane, origin at its middle
-    def tub(P_,r,c):
-        for a,b in zip(P_,P_[1:]): o=setm(cyl((Vector(a)+Vector(b))/2,r,(Vector(b)-Vector(a)).length,c,(Vector(b)-Vector(a)).to_track_quat('Z','Y').to_euler(),None,.016,v=28),mat(c,.18)); [setattr(q,'use_smooth',len(q.vertices)==4) for q in o.data.polygons]
-        for p in P_: setm(ico(p,r*1.0,c,3,1,.016,0),mat(c,.18))
-    Yc,Bc='#ffc42e','#2f9ad8'
-    setm(tor((0,0,.62),.13,.062,Bc,(H,0,0),w=.014),mat(Bc,.18)); tub([(0,0,.44),(0,0,-.42)],.105,Yc); tub([(-.30,0,.30),(.30,0,.30)],.085,Bc)
-    arc=[(.50*math.sin(a),0,-.02-.50*math.cos(a)) for a in[-1.35+i*2.7/10 for i in range(11)]]; tub(arc,.10,Yc)
-    for s in(-1,1): setm(cyl((s*.50,0,.03),.20,.26,Bc,r2=.03,w=.014,v=32),mat(Bc,.18))
-    cyl((.0,-.11,.05),.03,.04,'#ffffff',(H,0,0),w=.006); [B((q*.05,-.085,z),(.03,.03,.16),'#fff2b8',bev=.012,w=0) for q,z in((-1,.15),)]; export('anch')
+def anch(): # Doug's blow-up anchor: one puffy skin per colour, seams, valve, patch, rope, tally of weddings. x-z plane, origin at its middle
+    Yc,Ys,Bc,Bs='#ffc42e','#d9951a','#2f9ad8','#1c6fa6'
+    from math import sin,cos
+    arc=[(.50*sin(a),0,-.02-.50*cos(a),.100) for a in[-1.25+i*2.5/14 for i in range(15)]]
+    o=melt(chain([(0,0,.46,.100),(0,0,.10,.106),(0,0,-.30,.110),(0,0,-.50,.122)])+chain(arc),.014,6,lambda p:Yc,.016); setm(o,mat(Yc,.16))
+    o=melt(chain([(-.34,0,.30,.078),(-.20,0,.30,.092),(0,0,.30,.120),(.20,0,.30,.092),(.34,0,.30,.078)]),.013,5,lambda p:Bc,.016); setm(o,mat(Bc,.16))
+    for q in(-1,1): cyl((q*.405,0,.30),.050,.05,Bs,(0,H,0),w=.008,v=32)
+    setm(tor((0,0,.665),.130,.060,Bc,(H,0,0),w=.015),mat(Bc,.16))
+    for s_ in(-1,1): # puffy arrow tips
+        a=s_*1.25; c=(.50*sin(a),-.02-.50*cos(a)); d=Vector((cos(a)*s_,0,sin(a)*s_)); n=Vector((d.z,0,-d.x)); P=lambda u,v,r:(c[0]+d.x*u+n.x*v,0,c[1]+d.z*u+n.z*v,r)
+        o=melt(chain([P(.02,-.175,.060),P(.06,0,.088),P(.02,.175,.060)])+chain([P(.02,-.175,.055),P(.16,-.07,.062),P(.30,0,.040)])+chain([P(.02,.175,.055),P(.16,.07,.062),P(.30,0,.040)])+chain([P(.05,0,.085),P(.16,0,.080),P(.28,0,.045)]),.013,6,lambda p:Bc,.016); setm(o,mat(Bc,.16))
+    def line(P_,r,c,w=0): [rod(a,b,r,c,w=w) for a,b in zip(P_,P_[1:])]
+    for k in(-1,1): # welded seams along the front
+        line([(k*.060,-.084,z) for z in(.16,.0,-.15,-.30)],.0055,Ys)
+        line([((.50+k*.055)*sin(a),-.083,-.02-(.50+k*.055)*cos(a)) for a in[-1.08+i*.90/8 for i in range(9)]],.0055,Ys); line([((.50+k*.055)*sin(a),-.083,-.02-(.50+k*.055)*cos(a)) for a in[.18+i*.90/8 for i in range(9)]],.0055,Ys)
+    for i in range(9): # little puckers where the air pulls at the seam
+        for s_ in(-1,1): a=s_*(.24+i*.095); rod((.437*sin(a),-.078,-.02-.437*cos(a)),(.462*sin(a),-.090,-.02-.462*cos(a)),.0045,Ys,w=0)
+    for i,ch in enumerate('DOUG'): text(ch,(0,-.118,.125-i*.118),.118,'#ffffff')
+    # valve with its cap hanging open on a strap
+    cyl((.335,-.092,-.33),.036,.022,'#ffffff',(H,0,0),w=.007,v=28); cyl((.335,-.118,-.33),.018,.045,'#f4f4f4',(H,0,0),w=.005,v=24); cyl((.395,-.098,-.255),.020,.022,'#e0304a',(H,0,0),w=.005,v=24); line([(.352,-.112,-.315),(.380,-.116,-.290),(.393,-.108,-.268)],.005,'#ffffff')
+    # bike-tyre patch with stitches
+    o=B((-.335,-.098,-.345),(.150,.014,.105),'#f2a0b4',bev=.02,w=.006); o.rotation_euler=(0,-.72,0)
+    for q in(-1,1):
+        for k in(-1,0,1):
+            u,v=q*.060,k*.030; ca,sa=cos(.72),sin(.72); x,z=-.335+u*ca-v*sa,-.345+u*sa*-1*-1*-1+v*ca; rod((x-.010,-.109,z),(x+.010,-.109,z),.0042,'#7a2a40',w=0)
+    # six weddings, tallied in marker on the crossbar
+    for k in range(4): rod((-.315+k*.028,-.086-.004*k,.265),(-.312+k*.028,-.086-.004*k,.330),.0055,'#ffffff',w=0)
+    rod((-.330,-.090,.275),(-.215,-.104,.322),.0055,'#ffffff',w=0); rod((.215,-.096,.265),(.217,-.096,.330),.0055,'#ffffff',w=0)
+    # a real rope through the ring, knotted, one end hanging
+    RC,RD='#d9b27a','#a97c44'; ro=[(.0+.085*cos(t),-.085*sin(t),.735+.045*cos(2*t)) for t in[i*6.283/18 for i in range(19)]]; line(ro,.021,RC,.006)
+    ico((.075,-.085,.715),.045,RC,3,1,.008,0); tl=[(.085,-.105,.70),(.125,-.118,.63),(.150,-.118,.55),(.160,-.120,.46),(.185,-.122,.40)]; line(tl,.019,RC,.006); [lock((.185,-.122,.40),(.2*k,0,-1),.075,.020,RD) for k in(-1,0,1)]
+    for p,q in zip(tl,tl[1:]):
+        for u in(.25,.75): c=[p[i]+(q[i]-p[i])*u for i in range(3)]; rod((c[0]-.014,c[1]-.016,c[2]-.010),(c[0]+.014,c[1]-.016,c[2]+.010),.0035,RD,w=0)
+    # shiny highlights
+    for a_,b_ in(((-.062,-.092,.36),(-.062,-.092,.20)),): rod(a_,b_,.0085,'#fff3c0',w=0)
+    for s_ in(-1,1): line([((.555)*sin(a),-.062,-.02-(.555)*cos(a)+.10) for a in[s_*.62,s_*.70,s_*.78]],.008,'#fff3c0')
+    export('anch')
 FU=('#f6ecdc','#efe2cc','#fbf4e8')
 CR_,BN,PK='#f6ecdc','#b5713c','#f0a0a0'
 import mathutils,bmesh
@@ -238,11 +266,24 @@ def archw(): # flower arch and white chairs
 def chw():
     B((0,0,.46),(.42,.42,.05),'#fdfcf8',bev=.02,w=.010); [rod((sx*.17,sy*.17,0),(sx*.17,sy*.17,.45),.022,'#f4efe4',w=.007) for sx in(-1,1) for sy in(-1,1)]; [rod((sx*.18,-.19,.46),(sx*.19,-.25,.98),.022,'#f4efe4',w=.007) for sx in(-1,1)]; [B((0,-.22-.012*k,.62+.14*k),(.36,.025,.07),'#fdfcf8',bev=.01,w=.006) for k in range(3)]; export('chw')
 @A
-def shoe(): # shiny black wedding shoe, toe toward +x, sole at z=0
-    K_='#20202c'
-    B((.0,0,.012),(.33,.115,.022),'#3a2a24',bev=.01,w=.005); B((-.12,0,.02),(.09,.11,.045),'#2a1c18',bev=.01,w=.005)
-    for l,r_,s_ in(((.09,0,.055),.075,(1.15,.82,.66)),((-.02,0,.065),.075,(1.3,.80,.78)),((-.10,0,.075),.068,(1.0,.82,1.0))): q=setm(ico(l,r_,K_,4,1,.007,0),mat(K_,.12)); q.scale=s_
-    tor((-.095,0,.135),.045,.014,K_,w=.004); [rod((.015+.03*i,-.035,.118-.006*i),(.015+.03*i,.035,.118-.006*i),.007,'#f4efe4',w=.002) for i in range(3)]; export('shoe')
+def shoe(): # shiny black wedding shoe with a red bottom, toe toward +x, sole at z=0
+    K_,RD='#1c1c28','#e0142e'
+    def slab(P_,z0,z1,c,w): # a flat shape: outline in x-y, z given per point for the curve of the sole
+        n=len(P_); V=[(x,y,z0(x)) for x,y in P_]+[(x,y,z1(x)) for x,y in P_]; F_=[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]; return setm(mesh('s',V,F_,mat(c,.22),w,None,True),mat(c,.22))
+    hw=lambda x:(.060+.014*math.sin((x+.17)/.36*3.0))*min(1,max(0,(x+.172)/.030)**.5)*min(1,max(0,(.188-x)/.075)**.5)
+    X_=[-.170+i*.357/36 for i in range(37)]; out=[(x,-hw(x)) for x in X_]+[(x,hw(x)) for x in X_[::-1]]
+    up=lambda x:.030*max(0,min(1,(.02-x)/.10))+.030*max(0,(x-.10)/.088)**2 # arch behind the ball of the foot, toe turned up a little
+    slab(out,lambda x:.002+up(x),lambda x:.030+up(x),RD,.0055)
+    slab([(x*1.01,y*1.05) for x,y in out],lambda x:.030+up(x),lambda x:.040+up(x),'#0e0e16',.004)
+    hl=[(-.118+.056*math.cos(t)*1.0,.060*math.sin(t)) for t in[i*6.283/24 for i in range(24)]]; slab(hl,lambda x:.010,lambda x:.036,K_,.005); slab(hl,lambda x:.0,lambda x:.011,RD,.005)
+    O=chain([(-.125,0,.088,.050),(-.06,0,.088,.054),(.02,0,.078,.050),(.09,0,.068,.044),(.145,0,.066,.032)])+[blob((.085,0,.066),(.092,.066,.036)),blob((-.02,0,.072),(.12,.060,.040)),blob((-.115,0,.092),(.056,.056,.062)),blob((-.100,0,.128),(.050,.048,.030))]
+    o=melt(O,.0065,8,lambda p:K_,.008); setm(o,mat(K_,.10))
+    tor((-.100,0,.152),.042,.012,K_,w=.004)
+    q=ico((.030,0,.118),.040,'#2a2a3a',3,1,.003,0); q.scale=(1.35,.72,.42)
+    for i in range(3): rod((-.008+.030*i,-.030,.134-.010*i),(.006+.030*i,.030,.134-.010*i),.0068,'#f4efe4',w=.002)
+    for k in(-1,1): ico((-.012,k*.016,.140),.0085,'#f4efe4',2,1,.003,0)
+    r=rod((.060,-.045,.094),(.120,-.040,.084),.004,'#8a8aa0',w=0)
+    export('shoe')
 clear()
 for n in (os.environ['AS'].split(',') if os.environ.get('AS') else J):
     clear(); random.seed(21); J[n]()
