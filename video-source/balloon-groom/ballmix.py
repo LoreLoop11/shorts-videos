@@ -46,7 +46,7 @@ def smug(t0,t1):
 # ---- music, by scene
 c1=A(4);c2=A(5,'and');c3=A(6);c4=A(7,'somebody');c5=A(8);c6=A(9);c7=A(10);c8=A(11)
 tense(0,c1);light(c1,c2);tense(c3,A(6,'look'),0);light(A(6,'look'),A(6,'eats'),(67,None,71,None,None,72,71,None,67,None,None,None))
-tense(c3+8.79,c4,1);light(c4,c5,(64,67,None,71,None,None,69,66,None,None,None,None))
+tense(A(7),c4,1);light(c4,c5,(64,67,None,71,None,None,69,66,None,None,None,None))
 yp=A(8,'yep');build(c5,yp);tense(yp,c6,3)
 # climax: run, jump, two shoes, and the wait
 L0=A(9);ho=A(10)
@@ -71,7 +71,7 @@ Q(ding(88,.7),A(3,'pulling')+.04,-15);Q(thud(70,.3),A(3,'pulling')+.03,-14);Q(th
 Q(twang(.35),A(4,'moves')-.05,-17);W(A(4,'except'),-14);F('j_run',A(4,'except')+.05,-28,0,d=.9);a=A(4,'anchor');Q(squeak(.3,620),a-.03,-15);Q(pop(260,.18),a,-12);W(A(4,"it's"),-15,.5);Q(squeak(.18,820),A(4,'inflatable')+.1,-18);Q(squeak(.22,700),A(4,'six')+.05,-19);Q(thud(80,.25),A(4,'needed'),-16)
 # 5 the rope, then wind and dragging
 Q(creak(.35,95),A(5,'trying')-.05,-17);Q(twang(.5),A(5,'stuck'),-15);d=A(5,'and')
-rush(d,A(5,'cake')+.1,.55,-16,2200);[Q(wood(130+15*(i%3),.1),d+.2+i*.23,-23) for i in range(8)];Q(hum(c3-d,28),d,-15)
+rush(d,A(5,'cake')-.12,.75,-18,2200);[Q(wood(130+15*(i%3),.1),d+.2+i*.23,-23) for i in range(8)];Q(hum(A(5,'cake')-d+.05,28),d,-16)
 # 6 party balloon
 Q(ding(79,.6),A(6,'so')+.02,-17);Q(wood(330,.1),A(6,'look'),-13);b=A(6,'eats');Q(snap(.3),b+.02,-14);Q(puffy(.25),b+.04,-13);Q(burn(1.2),b+.25,-17);Q(whoosh(1.1),b+.2,-13)
 # 7 giant cupcake, shelf
@@ -84,7 +84,7 @@ F('j_run',L0+.05,-20,0,d=.75);rush(L0,L0+1.25,.5,-20,1800);Q(whoosh(.55),L0+.62,
 Q(leafs(.25),A(9,'shoe')-.06,-18);Q(thud(70,.3),A(9,'shoe')+.02,-11);Q(leafs(.25),A(9,'shoes')-.06,-18);Q(thud(62,.35),A(9,'shoes')+.02,-9);Q(creak(.8,60),A(9,'basket')+.1,-19)
 # 10 relief
 F('p_crowd',ho+.02,-18,.5,d=1.7,fo=.8);Q(leafs(.2),A(10,'tie')-.15,-21);g=A(10,'genius');[Q(ding(m,.9),g+.05+i*.07,-17) for i,m in enumerate((79,84,88))]
-j=A(10,'cake')+.1;Q(boom(.8),A(10,'sees'),-13);goat(A(10,'cake')-.1,-16,2);Q(whoosh(.45),j+.05,-13);Q(thud(62,.3),j+.46,-13);Q(thud(52,.5),j+.86,-11)
+j=A(10,'cake')+.1;Q(boom(.8),A(10,'sees'),-13);goat(j+.27,-17,2);Q(whoosh(.4),j+.24,-14);Q(thud(62,.3),j+.46,-13);Q(thud(52,.5),j+.86,-11)
 # 11 stop, Doug's moment, back on, silence
 W(c8,-17);M_(gls(88,sx-c8+.3),c8+.05,-25);M_(stg(40,sx-c8+.2,300,.1),c8+.02,-22);Q(thud(48,.5),c8+.04,-11);Q(thud(70,.3),sx+.02,-13);tw=A(11,'this')-.25;Q(whoosh(.4),tw-.08,-13);Q(squeak(.3,640),tw+.34,-13);Q(pop(260,.2),tw+.34,-12);goat(tw+1.25,-23,1,1.08)
 F('j_run',so+.03,-22,0,d=.4);Q(whoosh(.35),so+.36,-13);Q(thud(58,.3),so+.68,-13);Q(creak(.45,70),so+.78,-17)
@@ -105,7 +105,10 @@ rms=lambda x:np.sqrt((x[np.abs(x)>1e-4]**2).mean())
 voN=np.abs(vo).max()>1e-4
 bed=mu/rms(mu)*10**(-34.5/20)+fx*.50
 if voN:
-    v=vo/rms(vo)*10**(-17/20);v=v[:N];mix=v[:,None]+bed
+    v=vo/rms(vo)*10**(-17/20);v=v[:N]
+    # effects step back while he talks, come forward in the pauses
+    k=int(.03*SR);ev=np.sqrt(np.convolve(v**2,np.ones(k)/k,'same'));g=np.clip(ev/.07,0,1);kk=int(.10*SR);g=np.convolve(g,np.ones(kk)/kk,'same')
+    bed=mu/rms(mu)*10**(-34.5/20)*(1-.15*g)[:,None]+fx*.50*(1-.50*g)[:,None];mix=v[:,None]+bed
 else:mix=bed*10**(13/20)
 # limiter: smooth gain, no crushed hits
 L_=10**(-3.6/20);k=int(.008*SR);pk=np.abs(mix).max(1);pk=np.array([pk[i:i+k].max() for i in range(0,N,k)]);pk=np.maximum(pk,np.maximum(np.roll(pk,1),np.roll(pk,-1)));gn=np.minimum(1,L_/np.maximum(pk,1e-6))
