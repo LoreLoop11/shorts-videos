@@ -31,7 +31,7 @@ def puppet(v,head,la,ra,ll,rl,behind=(),face=None):
 WT,SKIN=(255,255,255),sk.getpixel((40+28+7*4+3,31+14))[:3]
 EYE,HAIR,BEARD,TONG=[front.getpixel(p)[:3] for p in((28+17,31),(28+20,3),(28+17,45),(28+28,38))]
 PAD=336
-def goofy(l,rr,mw,mt,tilt=0,r=1.72):
+def goofy(l,rr,mw,mt,tilt=0,r=1.5):
     '''Googly pop-out eyes and a droopy open mouth over the supplied face. l/rr = pupil directions, mw = mouth half-width, mt = mouth top.'''
     u=112; v=Image.new('RGBA',(1792,3584+PAD)); v.paste(front.resize((1792,3584),Image.NEAREST),(0,PAD)); d=ImageDraw.Draw(v)
     X=lambda x:448+x*u; Y=lambda y:PAD+y*u
@@ -51,10 +51,10 @@ def goofy(l,rr,mw,mt,tilt=0,r=1.72):
     ball=Image.merge('RGB',[g.point(lambda p,c=c:int(255-max(0,p-50)*c)) for c in(.75,.68,.42)])
     disc=Image.new('L',(2*R*2,2*R*2)); ImageDraw.Draw(disc).ellipse((4,4,4*R-4,4*R-4),fill=255); disc=disc.resize((2*R,2*R),Image.LANCZOS)
     keep=v.getchannel('A')
-    for cx in(2.05,5.95):
-        sh=Image.new('L',v.size); sh.paste(disc,(int(X(cx))-R,int(Y(.45))-R+38)); sh=ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(26)),keep); v.paste((25,10,10,255),(0,0),sh.point(lambda p:int(p*.6)))
-    for cx,(dx,dy) in((2.05,l),(5.95,rr)):
-        ex,ey=int(X(cx)),int(Y(.35)); v.paste(ball,(ex-R,ey-R),disc)
+    for cx in(2.3,5.7):
+        sh=Image.new('L',v.size); sh.paste(disc,(int(X(cx))-R,int(Y(3.6))-R+30)); sh=ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(26)),keep); v.paste((25,10,10,255),(0,0),sh.point(lambda p:int(p*.6)))
+    for cx,(dx,dy) in((2.3,l),(5.7,rr)):
+        ex,ey=int(X(cx)),int(Y(3.55)); v.paste(ball,(ex-R,ey-R),disc)
         px,py,k=ex+dx*R*.55,ey+dy*R*.55,R*.27; d.ellipse((px-k,py-k,px+k,py+k),fill=EYE); k*=.62; d.ellipse((px-k,py-k,px+k,py+k),fill=(12,8,26)); k2=k*.5; d.ellipse((px-k*1.1,py-k*1.1,px-k*1.1+2*k2,py-k*1.1+2*k2),fill=WT)
     return v
 def shade(L,key=(255,246,225),rim=(120,225,255)):
@@ -66,10 +66,10 @@ def shade(L,key=(255,246,225),rim=(120,225,255)):
     inner=lambda dx,dy:ImageChops.subtract(a,ImageChops.offset(a,dx,dy)).filter(ImageFilter.GaussianBlur(3))
     C.paste(key,(0,0),inner(9,9).point(lambda v:int(v*.75))); C.paste(rim,(0,0),inner(-9,-3).point(lambda v:int(v*.7)))
     C=C.convert('RGBA'); C.putalpha(a); return C
-sprint=puppet(front,7,(62,-95),(-58,-88),(38,42),(-62,72),behind=('la','ll'),face=goofy((.5,-.5),(.9,.1),1.5,4.5))
+sprint=puppet(front,7,(62,-95),(-58,-88),(38,42),(-62,72),behind=('la','ll'),face=goofy((.5,-.5),(.9,.1),1.5,5.3))
 charge=puppet(back,-5,(48,70),(-62,-80),(24,-12),(-34,78),behind=('rl',))
-flail=puppet(front,-14,(128,38),(-138,-30),(48,-62),(-40,70),face=goofy((-.6,-.7),(.7,-.7),1.9,4.3))
-bust1,bust2=[f.crop((0,0,1792,PAD+1792)) for f in(goofy((-.15,-.85),(.95,.15),1.7,4.35),goofy((.35,-.8),(.6,.6),2.15,4.15,.06))]
+flail=puppet(front,-14,(128,38),(-138,-30),(48,-62),(-40,70),face=goofy((-.6,-.7),(.7,-.7),1.9,5.25))
+bust1,bust2=[f.crop((0,0,1792,PAD+1792)) for f in(goofy((-.15,-.85),(.95,.15),1.75,5.25),goofy((.35,-.8),(.6,.6),2.2,5.2,.06))]
 def layer(s,h,cx,cy,rot):
     s=s.resize((round(s.width*h/s.height),h),Image.NEAREST).rotate(rot,Image.BICUBIC,expand=True)
     L=Image.new('RGBA',(W,H)); L.paste(s,(int(cx-s.width/2),int(cy-s.height/2))); return L
@@ -102,11 +102,11 @@ lines(h,1560,760,330,46,(255,70,40),110,(X,190,W,H))
 put(h,flail,640,1565,770,20,rim=(120,0,0),trail=(-9,-22)); im.paste(h.crop((X,0,W,H)),(X,0))
 d=ImageDraw.Draw(im); d.rectangle((0,0,X,190),fill='#5cf53c'); d.rectangle((X,0,W,190),fill='#ee2a1c'); d.rectangle((X-8,0,X+8,H),fill='white')
 text(im,'Level 1',950,135); text(im,'Last Level',1566,118)
-put(im,bust1,1400,285,775,-9,edge=13); im.save(f'{O}/steve-speed-run-hype-1.jpg',quality=93)
+put(im,bust1,1400,285,750,-9,edge=13); im.save(f'{O}/steve-speed-run-hype-1.jpg',quality=93)
 # 2: reaction + course from behind
 im=pop(Image.open(f'{D}/run.png').convert('RGB')); lines(im,1330,420,420,80,(255,255,255),170,(0,0,W,H))
 vignette(im,(225,10,0),.95); put(im,charge,640,1300,745,-4,trail=(5,20))
-put(im,bust2,1560,395,765,-10,rim=(255,45,10),edge=13); im.save(f'{O}/steve-speed-run-hype-2.jpg',quality=93)
+put(im,bust2,1620,400,690,-10,rim=(255,45,10),edge=13); im.save(f'{O}/steve-speed-run-hype-2.jpg',quality=93)
 if len(sys.argv)>4:
     S=Image.new('RGB',(1900,640),'#789')
     for i,p in enumerate((sprint,charge,flail)): p=p.resize((int(p.width*600/p.height),600)); S.paste(p,(20+i*630,20),p)
