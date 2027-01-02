@@ -609,5 +609,25 @@
     "category": "27",
     "video": "https://raw.githubusercontent.com/LoreLoop11/shorts-videos/main/plane-form.mp4",
     "thumbnail": "https://raw.githubusercontent.com/LoreLoop11/shorts-videos/main/plane-form-thumbnail.jpg"
+  },
+  {
+    "id": "eyes-open",
+    "publish_after": "2027-01-02T07:30:00-07:00",
+    "title": "The Scientist Who Taped Eyes Open",
+    "description": "The Scientist Who Taped Eyes Open",
+    "tags": [
+      "shorts",
+      "sleep experiment",
+      "weird science",
+      "strange experiments",
+      "psychology facts",
+      "why we sleep",
+      "crazy science",
+      "animated story",
+      "did you know"
+    ],
+    "category": "27",
+    "video": "https://raw.githubusercontent.com/LoreLoop11/shorts-videos/main/eyes-open.mp4",
+    "thumbnail": "https://raw.githubusercontent.com/LoreLoop11/shorts-videos/main/eyes-open-thumbnail.jpg"
   }
 ]
