@@ -49,6 +49,7 @@ Q(pop(300,.16),fa-.05,-13);[Q(ding(m,.9),fa+.04+.05*i,-15) for i,m in enumerate(
 Q(fade(eng(p8-l8,44,44),.1,.1),l8,-27);W(l8,-12,.4);[Q(wood(125+18*(i%2),.1),l8+.1+i*.33,-15) for i in range(5)];Q(fade(eng(s8-p8+.16,46,15,9),.05,.03),p8-.16,-14);Q(clank(.6,300),s8,-8);Q(thud(46,.5),s8,-9);Q(dive(f8-d8,640,300),d8,-18);rush(d8,f8,.7,-14,2600);W(d8+.3,-10,.6)
 rush(f8,wa,.35,-28,1500);Q(al(l9-f8),f8,-34);W(f8,-12,.35);Q(hiss(.16),bu+.05,-18,.4);Q(hiss(.14),bu+.42,-20,.4);Q(squeak(.18,600),nb+.1,-18);[Q(tick(700),nb+.1+.3*i,-20) for i in range(3)];F('j_sea',nb+.3,-60,0,d=.3,fi=.05,fo=.05)
 W(l9+.1,-15,.4);fi9=A(9,'first');Q(hiss(.28),fi9-.1,-14);Q(hiss(.2),fi9+.18,-17);Q(pop(420,.1),fi9+.26,-17);Q(ding(79,.9),wa+.02,-13);Q(ding(86,.8),wa+.1,-16);W(it+.25,-10,.6);rush(it+.1,DUR-.05,.6,-16,2600)
+sb0=A(9,'guy')+.15;Q(pop(380,.16),sb0+.03,-13);Q(clank(.05,1900),sb0+1.25,-13);Q(pop(620,.08),sb0+1.25,-13);Q(ding(88,.9),sb0+1.30,-12);Q(ding(95,.7),sb0+1.38,-15)   # subscribe button
 # ---- a small room around everything, so nothing sounds pasted on
 g_=np.random.default_rng(5);rn=int(1.1*SR);T_=np.arange(rn)/SR
 def verb(x,w):
