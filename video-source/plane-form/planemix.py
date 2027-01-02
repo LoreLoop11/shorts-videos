@@ -1,3 +1,4 @@
+import wave
 import re,json,os
 # planemix.py: plane video sound. Alarm and dive for the crash, a cheeky tune for the calm officer, effects only for things you can see
 S_=open('ballmix.py').read();i0=S_.index('# ---- music, by scene');i1=S_.index('# ---- effects');j0=S_.index('burn=lambda');j1=S_.index('if os.path.exists');ia=S_.index('def anvil');
@@ -23,49 +24,63 @@ def scream(d,f,seed=1): # crowd voices made of buzzes, not a recording
         fk=f*(1+.16*k)*(1+.03*np.sin(6.283*(5+r.random()*2)*T+k));p=6.283*np.cumsum(fk)/SR;b=sum(np.sin(h*p)/h for h in range(1,9));o+=bp(b,700,1250)+.5*bp(b,2300,3000)
     return fade(o,.05,.2)
 ju=A(1,'just');fo=A(1,'form');of=A(3,'officer');hd=A(3,'handing');pa=A(3,'paperwork');c4=A(4);cm=A(4,'calm');so=A(4,'so');l5=A(5);pl=A(5,'plane');mo=A(5,'more');l6=A(6);br=A(6,'brain');th=A(6,'throws');ex=A(6,'except');on=A(6,'one');ge=A(6,'get');l7=A(7);lv=A(7,'levels');la=A(7,'lands');fa=A(7,'fake');l8=A(8);p8=A(8,'propeller');s8=A(8,'stops');d8=A(8,'drops');f8=A(8,'forms');bu=A(8,'but');nb=A(8,"nobody's");l9=A(9);wa=A(9,'warning');sb=A(9,'sick');it=A(9,'it')
-# the chase cue, built the way the reference opens: a bright stab, then drums, a running bass and a quick lead. Notes are our own
-B8=.265
-def brs(m,d,cut=3200): # bright brass and string stab
-    n=int(d*SR);T=np.arange(n)/SR;x=0
-    for i,c in enumerate((-.004,0,.0045)):
-        ph=np.cumsum(hz(m)*(1+c)*np.ones(n))/SR+i*.31;x=x+((ph%1)-.5)
-    return(bp(x,90,cut)+.35*bp(x,1200,5200)*np.exp(-T*9))*np.clip(T/.012,0,1)*np.exp(-T*1.6)*np.clip((d-T)/.05,0,1)
-def bas(m,d): # running bass
-    n=int(d*SR);T=np.arange(n)/SR;f=hz(m);return np.tanh(1.8*(np.sin(6.283*f*T)+.6*np.sin(12.566*f*T)+.3*np.sin(18.85*f*T)))*np.clip(T/.006,0,1)*np.exp(-T*2.2)*np.clip((d-T)/.03,0,1)
-def drm(d=.34,f0=150,f1=48): # deep drum
-    n=int(d*SR);T=np.arange(n)/SR;return np.sin(6.283*np.cumsum(f1+(f0-f1)*np.exp(-T*32))/SR)*np.exp(-T*9)+.25*bp(np.random.default_rng(2).standard_normal(n),900,4000)*np.exp(-T*60)
-def snr(d=.18): n=int(d*SR);T=np.arange(n)/SR;return bp(np.random.default_rng(6).standard_normal(n),700,7000)*np.exp(-T*22)+.5*np.sin(6.283*190*T)*np.exp(-T*26)
-def hat(d=.05): n=int(d*SR);T=np.arange(n)/SR;return bp(np.random.default_rng(7).standard_normal(n),5000,11000)*np.exp(-T*70)
-BA=(40,40,52,40,43,40,47,46, 45,45,57,45,48,45,52,51, 41,41,53,41,45,41,48,47, 47,47,59,47,51,47,54,55)
-LD=(76,None,79,78,76,None,83,None, 81,None,84,83,81,79,81,None, 77,None,81,80,77,None,84,None, 83,84,83,87,83,None,90,None)
-CH=((64,67,71),(64,69,72),(65,69,72),(63,66,71))
+# the opening cue on sampled orchestra instruments (FluidR3 GM, MIT licence): low strings gallop, plucked strings answer,
+# horns carry the tune, big drums underneath. Notes are our own
+import struct,subprocess
+B8=.265;NT=[]
+PR=dict(cb=43,ce=48,pz=45,tr=44,ti=47,hn=60,br=61,oh=55,tk=116,xy=13,st=49,vn=40)
+def nt(i,m,t,d,v,k=0): # instrument, note, start, length, strength
+    if t>=0:NT.append((t,d,list(PR).index(i),int(m),int(np.clip(v*10**(k/40),12,127))))
+# four bars of eight: D minor, B flat, G minor, A
+LO=((38,38,45,38,41,38,45,44),(34,34,41,34,38,34,41,40),(31,31,38,31,34,31,38,40),(33,33,40,33,37,33,40,37))
+CH=((62,65,69),(62,65,70),(62,67,70),(61,64,69))
+TU=((74,2),(77,1),(76,1),(74,1),(69,1),(74,2), (82,3),(81,1),(77,2),(74,2), (79,2),(82,1),(81,1),(79,1),(74,1),(79,2), (81,3),(85,1),(88,4))
+TN=[None]*32;_q=0
+for m,l in TU:TN[_q]=(m,l);_q+=l
 def chase(t0,t1,k=0,lead=1,st=0):
     q=t0;i=st
     while q<t1-.06:
-        d=min(B8,t1-q);M_(bas(BA[i%32],d*.96),q,-3+k)
-        if i%4==0 or i%8==3 or i%16==14:M_(drm(),q,0+k)
-        if i%4==2:M_(snr(),q,-6+k)
-        M_(hat(),q,-15+k,.3);M_(hat(),q+B8/2,-19+k,-.3)
-        c=CH[(i//8)%4]
-        for h in(0,.5):M_(brs(c[(i+int(h*2))%3],B8*.42,2200),q+h*B8,-10.5+k,-.35)          # chopping strings in sixteenths
-        m=LD[i%32]
-        if lead and m:M_(brs(m,B8*(1.9 if LD[(i+1)%32] is None else .95)),q,-5+k,.2);M_(stg(m-12,B8*(1.9 if LD[(i+1)%32] is None else .95),2600,.01,.05),q,-9+k,.35)
+        b=(i//8)%4;e=i%8;m=LO[b][e];a=112 if e in(0,3,6) else 84
+        nt('ce',m+12,q,B8*.62,a,k);nt('cb',m,q,B8*.8,a,k)
+        for h in(0,.5):nt('ce',m+(24 if h else 12),q+h*B8,B8*.34,a-22,k)                 # the gallop between the beats
+        nt('pz',CH[b][(e*2)%3]+(12 if e%2 else 0),q,B8,92 if e%2 else 70,k);nt('xy',CH[b][(e+1)%3]+12,q+B8/2,.1,44,k)
+        if e in(0,3,6):nt('tk',45 if e else 40,q,.4,118 if e==0 else 98,k)
+        if e==0:nt('ti',m+(12 if m<36 else 0),q,.6,112,k)
+        if e in(2,6):[nt('br',c,q,B8*.55,80,k) for c in CH[b]]
+        n=TN[i%32]
+        if lead and n:
+            d=min(n[1]*B8*.94,t1-q);nt('hn',n[0]-12,q,d,112,k);nt('br',n[0]-12,q,d,74,k);nt('vn',n[0],q,d,104,k);nt('ce',n[0],q,d,96,k)
         q+=B8;i+=1
     return i
-def stab(t,ms=(40,52,64,67,71,76),d=.5,k=0):
-    for j,m in enumerate(ms):M_(brs(m,d,4200),t,-4+k-j*.5,(j-2.5)*.2)
-    M_(drm(.6,170,38),t,1+k)
-def hang(t0,t1,m=82,k=0): # one long note over a low drone while everything holds its breath
-    d=t1-t0;M_(stg(29,d+.1,500,.02,.1),t0,-3+k);M_(stg(41,d+.1,700,.02,.1),t0,-7+k);M_(brs(m,.3),t0,-8+k);M_(gls(m,d+.1),t0,-7+k,.2);M_(stg(m,d+.1,3800,.05,.1),t0,-10+k,-.2)
-    q=t0;n=0
-    while q<t1-.1:M_(stg(53+(n%2),.10,2600,.005,.03),q,-13+k+min(6,n*.35),(-1)**n*.4);q+=.1325;n+=1       # shivering strings, growing
-stab(0,(40,52,64,67,71,76,83),.34);n_=chase(.30,st+.30);stab(st+.30,(29,41,53,56,60,65));hang(st+.42,dr,80);stab(dr,(28,40,58,64,70,76));hang(dr+.14,ye,83);chase(ye,A(3),1,0,n_)
-stab(A(3),(40,52,64,67,71,76),.4);chase(A(3)+B8,of-.1,0);chase(of-.1,pa-.1,-6,0);smug(pa-.1,c4);light(c4,cm+.26,(64,None,67,None,71,None,69,None));light(so,l5,(67,None,71,72,None,71,67,None,66,None,64,None));smug(l5,mo);tense(mo,l6,2)
+def stab(t,ms=(38,50,62,65,69,74),d=.5,k=0):
+    for m in ms:nt('br' if m>52 else 'ce',m,t,d,120,k);nt('ce',m,t,d,112,k)
+    nt('oh',ms[-1]-12,t,d,104,k);nt('tk',36,t,.8,127,k);nt('ti',ms[0]+(12 if ms[0]<36 else 0),t,.9,120,k)
+def hang(t0,t1,m=81,k=0): # shivering strings hold their breath, a drum roll grows
+    d=t1-t0
+    for x in(m,m-1,m-12,45,33):nt('tr',x,t0,d+.05,104,k)
+    nt('cb',33,t0,d+.05,100,k);q=t0;n=0
+    while q<t1-.05:nt('ti',45,q,.2,46+68*(q-t0)/max(d,.2),k);q+=.088;n+=1
+def play(fn='/tmp/claude-0/s/444843484569/scratchpad/au/plane_cue'):
+    def vl(n):
+        o=[n&127];n>>=7
+        while n:o.insert(0,(n&127)|128);n>>=7
+        return bytes(o)
+    ev=[]
+    for c,p in enumerate(PR.values()):ev+=[(0,0,bytes([0xC0|(c if c<9 else c+1),p])),(0,0,bytes([0xB0|(c if c<9 else c+1),91,46])),(0,0,bytes([0xB0|(c if c<9 else c+1),10,(64,50,80,64,64,46,82,64,64,92,40,72)[c]]))]
+    for t,d,c,m,v in NT:
+        h=c if c<9 else c+1;ev+=[(round(t*1000),2,bytes([0x90|h,m,v])),(round((t+d)*1000),1,bytes([0x80|h,m,0]))]
+    ev.sort(key=lambda e:e[:2]);b=b'\x00\xff\x51\x03'+(500000).to_bytes(3,'big');l=0
+    for t,_,x in ev:b+=vl(t-l)+x;l=t
+    b+=vl(1500)+b'\xff\x2f\x00';open(fn+'.mid','wb').write(b'MThd'+struct.pack('>IHHH',6,0,1,500)+b'MTrk'+struct.pack('>I',len(b))+b)
+    subprocess.run(['fluidsynth','-ni','-g','0.5','-r',str(SR),'-o','synth.polyphony=512','-F',fn+'.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',fn+'.mid'],check=True,capture_output=True)
+    w=wave.open(fn+'.wav');x=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768.;x=x+.55*np.stack([bp(x[:,i],38,130) for i in(0,1)],1);n=min(len(x),len(mu));mu[:n]+=x[:n]*.9/np.abs(x).max()
+stab(0,(38,50,62,65,69,74,81),.30);n_=chase(.30,st+.30);stab(st+.30,(33,45,57,61,64,70),.35);hang(st+.42,dr,81);stab(dr,(33,45,55,61,67,70),.35);hang(dr+.14,ye,82);chase(ye,A(3),1,0,n_)
+stab(A(3),d=.35);chase(A(3)+B8,of-.1,0);chase(of-.1,pa-.1,-6,0);smug(pa-.1,c4);light(c4,cm+.26,(64,None,67,None,71,None,69,None));light(so,l5,(67,None,71,72,None,71,67,None,66,None,64,None));smug(l5,mo);tense(mo,l6,2)
 tense(l6,br,2);M_(gls(88,.8),br,-18);build(br,on,2);M_(stg(40,.9,500,.02),on,-12);tense(on+.1,ge,0);build(ge-.1,l7,3)
 for j,m in enumerate((52,59,64,68,71)):M_(stg(m,la-lv+.3,2200,.25,.4),lv,-13-j*.8,(j-3)*.2)
 M_(stg(40,1.0,700,.02),la,-12);light(la+.3,fa,(64,None,67,None,71,None,None,None))
 for j,m in enumerate((64,68,71,76)):M_(piz(m),fa+.02+j*.06,-15)
-smug(l8,p8-.1);chase(p8-.1,s8,-4);stab(s8,(29,41,53,56,60,65),.4,-3);hang(s8+.1,d8,80,-4);chase(d8,f8-.15,-3,1,8);smug(f8-.15,l9);light(l9,wa,(64,None,67,71,None,69,None,None));tense(wa,it,1);build(it,DUR-.08,2)
+smug(l8,p8-.1);chase(p8-.1,s8,-4);stab(s8,(33,45,57,61,64,70),.4,-3);hang(s8+.1,d8,81,-4);chase(d8,f8-.15,-3,1,8);smug(f8-.15,l9);light(l9,wa,(64,None,67,71,None,69,None,None));tense(wa,it,1);build(it,DUR-.08,2)
 # ---- effects
 Q(fade(eng(ju+.2,52,52),.01,.4),0,-27);rush(0,ju,.35,-31,2000);Q(scream(1.1,520,3),.0,-20,-.2);Q(pop(300,.16),.10,-15);Q(pop(300,.16),ju+.45,-15);[Q(tick(900),ju+.5+i*.22,-22) for i in range(5)];W(1.0,-13,.8);W(ju-.25,-13,.7);[Q(creak(.3,90),x,-21) for x in(.5,1.6,2.9,3.6)]
 Q(fade(eng(fo+.3-ju,52,48),.3,.1),ju,-25);Q(fade(eng(st+.3-pr,50,15,9),.05,.03),pr,-13);[Q(boom(.35),x,-13) for x in(pr+.35,st,st+.16)];Q(clank(.6,300),st+.30,-7);Q(thud(46,.5),st+.30,-8);Q(hiss(.6),st+.34,-18)
@@ -94,6 +109,7 @@ def verb(x,w):
         ir=bp(g_.standard_normal(rn),250,5200)*np.exp(-T_*5.5)*np.clip(T_/.012,0,1);ir/=np.sqrt((ir**2).sum());o[:,c]=np.fft.irfft(np.fft.rfft(x[:,c],n)*np.fft.rfft(ir,n),n)[:len(x)]
     return x+w*o
 fx=verb(fx,.28);mu=verb(mu,.45)
+play()
 # ---- balance
 fx=fx[:N];mu=mu[:N];cut=int((DUR-.10)*SR);e=np.ones(N);f_=int(.12*SR);e[cut-f_:cut]=np.linspace(1,0,f_);e[cut:]=0;fx=fx*e[:,None];mu=mu*e[:,None]
 Q2=whoosh(.32);fx2=np.zeros_like(fx)
